@@ -30,7 +30,7 @@ const homeFaqs: { question: string; answer: string; noSnippet?: boolean }[] = [
   },
   {
     question: '入塾金はかかりますか？',
-    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として税込55,000円をいただいております（12月〜2月に受け付ける「直前期パック」は、総額に入塾金を含みます）。「単発プラン（5回分）」をご利用の場合は入塾金は不要です。月額プランはいつでも解約可能ですので、直前期からでも安心して始めていただけます。',
+    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として50,000円（税抜）をいただいております（12月〜2月に受け付ける「直前期パック」は、総額に入塾金を含みます）。「単発プラン（5回分）」をご利用の場合は入塾金は不要です。月額プランはいつでも解約可能ですので、直前期からでも安心して始めていただけます。',
   },
   {
     question: '途中で他のプランに変更できますか？',
@@ -1001,7 +1001,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
       {/* Pricing Section */}
       <section id="pricing" className="py-24 md:py-32 px-4 bg-[#FAF9F6] border-b border-[#E5E7EB] scroll-mt-20">
         <div className="max-w-5xl mx-auto">
-          <SectionTitle subtitle={pack ? "今年度の入試に向けた直前期パックと、2つの料金プランをご用意しました。" : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。"}>料金プラン</SectionTitle>
+          <SectionTitle subtitle={pack ? "今年度の入試に向けた直前期パックと、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。" : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。"}>料金プラン</SectionTitle>
 
           {pack && (
             <div className="mt-16 bg-white border-2 border-[#800000] rounded-3xl shadow-xl overflow-hidden md:grid md:grid-cols-[1fr_1.15fr]">
@@ -1017,7 +1017,6 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="text-5xl md:text-6xl font-bold font-serif">{yen(pack.total)}</span>
                     <span className="text-xl font-bold">円</span>
-                    <span className="text-xs font-medium text-white/75 ml-1">（税込）</span>
                   </div>
                   {pack.saving > 0 && (
                     <p className="inline-block mt-4 bg-[#C5A059] text-[#002147] text-sm md:text-base font-bold px-4 py-2 rounded-full shadow-sm">
@@ -1070,9 +1069,8 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="text-5xl md:text-6xl font-bold text-[#800000] font-serif">{yen(monthlyFee)}</span>
                     <span className="text-xl font-bold text-[#800000]">円 / 月</span>
-                    <span className="text-xs font-medium text-[#666666] ml-1">（税込）</span>
                   </div>
-                  <p data-nosnippet className="text-sm text-[#800000] mt-3 font-bold">別途 初回入塾金 {yen(ENROLLMENT_FEE)}円（税込）</p>
+                  <p data-nosnippet className="text-sm text-[#800000] mt-3 font-bold">別途 初回入塾金 {yen(ENROLLMENT_FEE)}円</p>
                 </div>
 
                 <div className="mb-8 bg-[#FAF9F6] py-3 rounded-xl border border-slate-100 flex items-center justify-center gap-2">
@@ -1123,7 +1121,6 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="text-5xl md:text-6xl font-bold text-[#002147] font-serif">{yen(TICKET_FEE)}</span>
                     <span className="text-xl font-bold text-[#002147]">円</span>
-                    <span className="text-xs font-medium text-[#666666] ml-1">（税込）</span>
                   </div>
                   <p className="text-sm text-[#002147] mt-3 font-bold">入塾金不要</p>
                 </div>
@@ -1160,7 +1157,6 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             </div>
 
           </div>
-          <p className="mt-8 text-center text-xs text-[#999999]">※表示価格はすべて消費税込みです。</p>
         </div>
       </section>
 
