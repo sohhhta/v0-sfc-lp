@@ -10,7 +10,7 @@ import { useState, useEffect } from 'react'
 import { Check, ArrowRight, PenTool, Target, X, Video, ArrowDown, ArrowUp, ArrowLeft, RefreshCcw } from 'lucide-react'
 import Link from 'next/link'
 import type { SeasonCopy } from '@/lib/season'
-import { type Pack, yen } from '@/lib/pricing'
+import { type Pack, yen, ENROLLMENT_FEE, TICKET_FEE } from '@/lib/pricing'
 import { FloatingCTA } from '@/components/ui/floating-cta'
 
 // トップページの「よくある質問」。表示とFAQPageの構造化データを、この1か所から作る。
@@ -30,7 +30,7 @@ const homeFaqs: { question: string; answer: string; noSnippet?: boolean }[] = [
   },
   {
     question: '入塾金はかかりますか？',
-    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として税込50,000円をいただいております（12月〜2月に受け付ける「直前期パック」は、総額に入塾金を含みます）。「単発プラン（5回分）」をご利用の場合は入塾金は不要です。月額プランはいつでも解約可能ですので、直前期からでも安心して始めていただけます。',
+    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として50,000円（税抜）をいただいております（12月〜2月に受け付ける「直前期パック」は、総額に入塾金を含みます）。「単発プラン（5回分）」をご利用の場合は入塾金は不要です。月額プランはいつでも解約可能ですので、直前期からでも安心して始めていただけます。',
   },
   {
     question: '途中で他のプランに変更できますか？',
@@ -1001,7 +1001,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
       {/* Pricing Section */}
       <section id="pricing" className="py-24 md:py-32 px-4 bg-[#FAF9F6] border-b border-[#E5E7EB] scroll-mt-20">
         <div className="max-w-5xl mx-auto">
-          <SectionTitle subtitle={pack ? "今年度の入試に向けた直前期パックと、2つの料金プランをご用意しました。" : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。"}>料金プラン</SectionTitle>
+          <SectionTitle subtitle={pack ? "今年度の入試に向けた直前期パックと、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。" : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。"}>料金プラン</SectionTitle>
 
           {pack && (
             <div className="mt-16 bg-white border-2 border-[#800000] rounded-3xl shadow-xl overflow-hidden md:grid md:grid-cols-[1fr_1.15fr]">
@@ -1023,7 +1023,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                       月額プランより {yen(pack.saving)}円（{pack.savingPercent}%）お得
                     </p>
                   )}
-                  <p className="text-white/85 text-sm mt-3 font-bold">お支払いは一括・分割から選べます</p>
+                  <p className="text-white/85 text-sm mt-3 font-bold">お支払いは一括・2回払いから選べます（分割手数料なし）</p>
                 </div>
               </div>
               <div className="p-8 md:p-10 flex flex-col">
@@ -1070,7 +1070,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                     <span className="text-5xl md:text-6xl font-bold text-[#800000] font-serif">{yen(monthlyFee)}</span>
                     <span className="text-xl font-bold text-[#800000]">円 / 月</span>
                   </div>
-                  <p data-nosnippet className="text-sm text-[#800000] mt-3 font-bold">別途 初回入塾金 50,000円</p>
+                  <p data-nosnippet className="text-sm text-[#800000] mt-3 font-bold">別途 初回入塾金 {yen(ENROLLMENT_FEE)}円</p>
                 </div>
 
                 <div className="mb-8 bg-[#FAF9F6] py-3 rounded-xl border border-slate-100 flex items-center justify-center gap-2">
@@ -1119,7 +1119,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                 <div className="mb-8 text-center border-b border-slate-100 pb-8">
                   <p className="text-[#666666] text-sm mb-3 font-medium tracking-widest">チケット料金（5回）</p>
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-5xl md:text-6xl font-bold text-[#002147] font-serif">98,000</span>
+                    <span className="text-5xl md:text-6xl font-bold text-[#002147] font-serif">{yen(TICKET_FEE)}</span>
                     <span className="text-xl font-bold text-[#002147]">円</span>
                   </div>
                   <p className="text-sm text-[#002147] mt-3 font-bold">入塾金不要</p>
