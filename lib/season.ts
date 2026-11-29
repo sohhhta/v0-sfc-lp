@@ -111,10 +111,20 @@ export function jstMonth(now: Date = new Date()): number {
   )
 }
 
+/**
+ * 12月版（「12月から」の文言・直前期パック・月額98,000円）を出し始める日時。
+ * 11/29 塾長の決定：直近の面談者がいなくなったため、12/1を待たずに11/29から12月版を出す。
+ * この日時以降の11月は、12月として扱う。
+ */
+export const DECEMBER_RELEASE_AT = new Date('2026-11-29T00:00:00+09:00')
+
 /** 表示に使う月。確認用：環境変数 SEASON_MONTH=12 でビルドすると12月として表示できる（本番では設定しない） */
 export function effectiveMonth(now: Date = new Date()): number {
   const forced = Number(process.env.SEASON_MONTH)
-  return forced >= 1 && forced <= 12 ? forced : jstMonth(now)
+  if (forced >= 1 && forced <= 12) return forced
+  const m = jstMonth(now)
+  if (m === 11 && now.getTime() >= DECEMBER_RELEASE_AT.getTime()) return 12
+  return m
 }
 
 export function getSeason(now: Date = new Date()): SeasonCopy {
