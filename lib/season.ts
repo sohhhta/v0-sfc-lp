@@ -20,6 +20,8 @@ export type SeasonCopy = {
   start: string
   /** ページのタイトル（検索結果・SNSに出る） */
   metaTitle: string
+  /** 検索結果・SNSに出る説明文 */
+  metaDescription: string
   /** 学習計画の見本の見出し（例：11月第2週） */
   weeklyPlanLabel: string
   /** 中間の申込ボタンの上の見出し */
@@ -28,6 +30,9 @@ export type SeasonCopy = {
   roadmapLead: string
   steps: [RoadmapStep, RoadmapStep, RoadmapStep]
 }
+
+const GENERAL_DESCRIPTION =
+  '慶應SFC（総合政策・環境情報）専門のオンライン塾「佐藤塾」。「月額サブスクリプションプラン」で小論文の添削を毎日受け放題。直前期の追い込みや他学部との併願者向けに「単発プラン（5回分）」もご用意しています。完全1対1の泥臭い伴走で、逆転合格へ導きます。'
 
 const STEP_ESSAY_PRACTICE: RoadmapStep = {
   label: '12月',
@@ -46,6 +51,7 @@ const STEP_SFC_PAST: RoadmapStep = {
 const NOVEMBER: SeasonCopy = {
   start: '11月から',
   metaTitle: '【11月からのSFC小論文】慶應SFC専門塾｜圧倒的添削量で逆転合格 - 佐藤塾',
+  metaDescription: GENERAL_DESCRIPTION,
   weeklyPlanLabel: '11月第2週',
   ctaQuestion: '「11月からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
   roadmapLead: '11月以降の残り約3ヶ月で大逆転するための、極限まで無駄を省いた「冬の学習スケジュール」です。',
@@ -63,7 +69,10 @@ const NOVEMBER: SeasonCopy = {
 
 const DECEMBER: SeasonCopy = {
   start: '12月から',
-  metaTitle: '【12月からのSFC小論文】慶應SFC専門塾｜圧倒的添削量で逆転合格 - 佐藤塾',
+  // 11/30 塾長の依頼：「駆け込み先」の印象を与える
+  metaTitle: '【12月からでも間に合う】慶應SFC小論文の直前対策｜慶應SFC専門塾 佐藤塾',
+  metaDescription:
+    '入試まで残り約2ヶ月半。12月からでも間に合う、慶應SFC（総合政策・環境情報）小論文の直前対策。塾長が1対1で、過去問の添削を入試日まで無制限に返します。直前期パックは入試日までの総額制で、追加費用はかかりません。まずは無料の個別面談と1週間のお試し添削へ。',
   weeklyPlanLabel: '12月第1週',
   ctaQuestion: '「12月からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
   roadmapLead: '12月からの残り約2ヶ月半で大逆転するための、極限まで無駄を省いた「冬の学習スケジュール」です。',
@@ -83,6 +92,7 @@ const DECEMBER: SeasonCopy = {
 const FALLBACK: SeasonCopy = {
   start: '今から',
   metaTitle: '【直前期からのSFC小論文】慶應SFC専門塾｜圧倒的添削量で逆転合格 - 佐藤塾',
+  metaDescription: GENERAL_DESCRIPTION,
   weeklyPlanLabel: '直前期のある1週間',
   ctaQuestion: '「今からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
   roadmapLead: '入試までの残り期間で大逆転するための、極限まで無駄を省いた「直前期の学習スケジュール」です。',
