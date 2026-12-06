@@ -26,9 +26,12 @@ export function getMonthlyFee(now: Date = new Date()): number {
 /**
  * 直前期パック（今年度の一般入試を受ける人向け。入試日まで・入塾金込みの総額、税抜）
  *
- * 総額 ＝ 改定前の月額（88,000円）× 始めた月から入試月（2月）までの月数 ＋ 入塾金
+ * 総額 ＝ 88,000円 × 始めた月から入試月（2月）までの月数 ＋ 入塾金
  * （11月までに月額プランで申し込んだ人と同じ総額。先に申し込んだ人が損をしないため）
  * 12月 314,000円・1月 226,000円・2月 138,000円。12月・1月・2月だけ料金表に出る。
+ *
+ * 12/6 塾長の決定：今年度の受付は直前期パックのみ。月額サブスクリプションプランは
+ * 来年度の入試（12〜2月なら2028年度入試）に向けたプランと定義し、パックと月額の比較（「○%お得」）は出さない。
  */
 const PACK_MONTHS: Partial<Record<number, { months: number; start: string; period: string }>> = {
   12: { months: 3, start: '12月', period: '12月〜2月' },
@@ -41,21 +44,28 @@ export type Pack = {
   period: string
   months: number
   total: number
-  /** 同じ期間を今の月額プランで受けた場合の総額（入塾金込み） */
-  monthlyTotal: number
-  saving: number
-  /** お得な割合（%）。大きく見せないよう小数第1位で切り捨て */
-  savingPercent: number
+  /** 今年度の入試の年度（例：2027年2月の入試＝2027年度入試） */
+  examYear: number
+  /** 月額サブスクリプションプランの対象となる来年度の入試の年度（例：2028） */
+  nextExamYear: number
+}
+
+/** 次に来る慶應SFCの一般入試（2月）の年度。3月〜12月は翌年、1〜2月はその年（日本時間の暦で判定） */
+export function upcomingExamYear(now: Date = new Date()): number {
+  const [y, m] = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric' })
+    .format(now)
+    .split('/')
+    .map(Number)
+    .reverse()
+  return m >= 3 ? y + 1 : y
 }
 
 export function getPack(now: Date = new Date()): Pack | null {
   const p = PACK_MONTHS[effectiveMonth(now)]
   if (!p) return null
   const total = MONTHLY_FEE_OLD * p.months + ENROLLMENT_FEE
-  const monthlyTotal = getMonthlyFee(now) * p.months + ENROLLMENT_FEE
-  const saving = monthlyTotal - total
-  const savingPercent = Math.floor((saving / monthlyTotal) * 1000) / 10
-  return { ...p, total, monthlyTotal, saving, savingPercent }
+  const examYear = upcomingExamYear(now)
+  return { ...p, total, examYear, nextExamYear: examYear + 1 }
 }
 
 export const yen = (n: number) => n.toLocaleString('ja-JP')
