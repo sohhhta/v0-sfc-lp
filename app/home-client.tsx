@@ -185,7 +185,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
         "name": "佐藤塾",
         "alternateName": ["慶應SFC専門塾 佐藤塾", "佐藤塾（慶應SFC専門のオンライン塾）"],
         "url": "https://www.sfc-satojuku.com",
-        "description": "慶應SFC（総合政策・環境情報）の合格を目指す、教室を持たない完全オンラインの専門塾「佐藤塾」。AIやマニュアルに頼らない「一文単位の厳密な論理指導」と「最大毎日の赤ペン添削」で小論文を極めると同時に、英語や数学など他科目の学習計画も完全サポート。実績ゼロからの逆転合格へ、塾長が1on1で伴走します。まずは無料の個別面談と、1週間・全3回のお試し添削へ。",
+        "description": "慶應SFC（総合政策・環境情報）の合格を目指す、教室を持たない完全オンラインの専門塾「佐藤塾」。AIやマニュアルに頼らない「一文単位の厳密な論理指導」と「最大毎日の赤ペン添削」で小論文を極めると同時に、英語や数学など他科目の学習計画も完全サポート。実績ゼロからの逆転合格へ、塾長が1on1で伴走します。まずは無料の個別面談と、最大3回・1週間のお試し添削へ。",
         "areaServed": { "@type": "Country", "name": "日本" },
         "logo": {
           "@type": "ImageObject",
@@ -1240,7 +1240,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
           </div>
 
           <SectionTitle>
-            無料の個別面談 ＆<br className="md:hidden"/> 1週間「お試し添削」に申し込む
+            無料の個別面談 ＆<br className="md:hidden"/> 「お試し添削」に申し込む
           </SectionTitle>
 
           <div className="mt-10 max-w-xl mx-auto bg-white border border-[#C5A059]/40 rounded-2xl px-5 py-5 text-center shadow-sm">
@@ -1290,7 +1290,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                     <ol className="space-y-3 text-sm md:text-base text-[#333333] leading-relaxed">
                       <li><span className="font-bold text-[#800000] mr-2">1.</span>上のボタンから面談の日時をお選びください（合う日がない場合はメールでご相談ください）</li>
                       <li><span className="font-bold text-[#800000] mr-2">2.</span>オンラインで無料の個別面談（現状と志望をお伺いし、学習プランをご提案します）</li>
-                      <li><span className="font-bold text-[#800000] mr-2">3.</span>1週間の「お試し添削」で指導内容をご体験いただきます</li>
+                      <li><span className="font-bold text-[#800000] mr-2">3.</span>「お試し添削」（3回の提出、または1週間のどちらか早いほうまで）で指導内容をご体験いただきます</li>
                       <li><span className="font-bold text-[#800000] mr-2">4.</span>ご納得いただけた場合のみ、ご入塾となります</li>
                     </ol>
                   </div>
@@ -1309,7 +1309,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <div className="mb-10 p-6 md:p-8 bg-[#FAF9F6] border border-[#C5A059]/40 rounded-xl">
                     <h4 className="font-bold text-[#800000] mb-3 font-serif">📝 面談およびお試し添削の流れ</h4>
                     <p className="text-sm text-[#333333] leading-relaxed font-medium">
-                      面談で現状をヒアリング後、<strong>「要約＋意見」のミニ小論文（全3回）の無料添削</strong>を行います。無理な勧誘は一切しません。まずはプロとの壁打ちとしてご利用ください。
+                      面談で現状をヒアリング後、<strong>「要約＋意見」のミニ小論文の無料添削</strong>を行います（3回の提出、または1週間のどちらか早いほうまで）。無理な勧誘は一切しません。まずはプロとの壁打ちとしてご利用ください。
                     </p>
                   </div>
 
