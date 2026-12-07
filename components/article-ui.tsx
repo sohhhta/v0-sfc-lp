@@ -216,7 +216,7 @@ export const EssayCTA = () => (
       この記事の内容を、あなたの答案で確かめませんか
     </h2>
     <p className="text-sm md:text-base leading-relaxed text-white/85 mb-8">
-      1週間の無料体験（お試し添削）で、塾長があなたの答案に直接赤ペンを入れます。<br className="hidden md:block" />
+      無料体験（最大3回・1週間のお試し添削）で、塾長があなたの答案に直接赤ペンを入れます。<br className="hidden md:block" />
       オンラインなので、全国どこからでも受講できます。
     </p>
     <div className="flex flex-col sm:flex-row gap-3 justify-center">
