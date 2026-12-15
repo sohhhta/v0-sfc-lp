@@ -28,6 +28,8 @@ export type SeasonCopy = {
   ctaQuestion: string
   /** ロードマップの導入文の2行目 */
   roadmapLead: string
+  /** 英語・数学の学習計画の段落に入る、入試までの残り期間（例：「本番まで残り約2ヶ月半となる」） */
+  examCountdown: string
   steps: [RoadmapStep, RoadmapStep, RoadmapStep]
 }
 
@@ -54,6 +56,7 @@ const NOVEMBER: SeasonCopy = {
   metaDescription: GENERAL_DESCRIPTION,
   weeklyPlanLabel: '11月第2週',
   ctaQuestion: '「11月からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
+  examCountdown: '本番まで残り約3ヶ月となる',
   roadmapLead: '11月以降の残り約3ヶ月で大逆転するための、極限まで無駄を省いた「冬の学習スケジュール」です。',
   steps: [
     {
@@ -75,6 +78,7 @@ const DECEMBER: SeasonCopy = {
     '入試まで残り約2ヶ月半。12月からでも間に合う、慶應SFC（総合政策・環境情報）小論文の直前対策。塾長が1対1で、過去問の添削を入試日まで無制限に返します。直前期パックは入試日までの総額制で、追加費用はかかりません。まずは無料の個別面談と、最大3回・1週間のお試し添削へ。',
   weeklyPlanLabel: '12月第1週',
   ctaQuestion: '「12月からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
+  examCountdown: '本番まで残り約2ヶ月半となる',
   roadmapLead: '12月からの残り約2ヶ月半で大逆転するための、極限まで無駄を省いた「冬の学習スケジュール」です。',
   steps: [
     {
@@ -88,6 +92,33 @@ const DECEMBER: SeasonCopy = {
   ],
 }
 
+// 12/15 塾長のOK：1月用の文言。入試（2/17・2/18）まで約1ヶ月半
+const JANUARY: SeasonCopy = {
+  start: '1月から',
+  metaTitle: '【1月からでも間に合う】慶應SFC小論文の直前対策｜慶應SFC専門塾 佐藤塾',
+  metaDescription:
+    '入試まで残り約1ヶ月半。1月からでも間に合う、慶應SFC（総合政策・環境情報）小論文の直前対策。塾長が1対1で、過去問の添削を入試日まで無制限に返します。直前期パックは入試日までの総額制で、追加費用はかかりません。まずは無料の個別面談と、最大3回・1週間のお試し添削へ。',
+  weeklyPlanLabel: '1月第2週',
+  ctaQuestion: '「1月からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
+  examCountdown: '本番まで残り約1ヶ月半となる',
+  roadmapLead: '1月からの残り約1ヶ月半で大逆転するための、極限まで無駄を省いた「直前期の学習スケジュール」です。',
+  steps: [
+    {
+      label: '1月前半',
+      title: '基礎を固め、あなただけの「視点」を見つける',
+      breakAfter: 'あなただけの',
+      body: '「残り約1ヶ月半」という時間を考慮し、基礎固めとあなたならではの「視点（武器）」の発見を、最大毎日の超短期添削ラリーで一気に終わらせます。',
+    },
+    { ...STEP_SFC_PAST, label: '1月後半' },
+    {
+      label: '2月〜入試直前',
+      title: '本番と同じ時間で、答案の精度を仕上げる',
+      breakAfter: '時間で、',
+      body: '入試直前は、本番と同じ制限時間で通し演習を行います。時間配分を体に覚えさせ、答案の精度を最後の1日まで引き上げます。',
+    },
+  ],
+}
+
 /** 登録のない月（1月以降など）。月を名指ししない文言 */
 const FALLBACK: SeasonCopy = {
   start: '今から',
@@ -95,6 +126,7 @@ const FALLBACK: SeasonCopy = {
   metaDescription: GENERAL_DESCRIPTION,
   weeklyPlanLabel: '直前期のある1週間',
   ctaQuestion: '「今からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
+  examCountdown: '入試から逆算して動くべき',
   roadmapLead: '入試までの残り期間で大逆転するための、極限まで無駄を省いた「直前期の学習スケジュール」です。',
   steps: [
     {
@@ -112,6 +144,7 @@ const FALLBACK: SeasonCopy = {
 const SEASONS: Partial<Record<number, SeasonCopy>> = {
   11: NOVEMBER,
   12: DECEMBER,
+  1: JANUARY,
 }
 
 /** 日本時間の月（1〜12） */

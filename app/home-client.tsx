@@ -730,7 +730,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
               <span className="block md:hidden">挫折させない。<br />英語・数学の<br />「徹底的な学習計画PDCA」</span>
             </h2>
             <div className="mt-8 space-y-5 text-base font-medium leading-[1.9] text-[#666666] md:text-lg">
-              <p>SFC一般入試の勝敗を分けるのは、もう1科目の「英語」または「数学」の自学自習です。本番まで残り約3ヶ月となるこの時期だからこそ、がむしゃらに勉強するのではなく、合格ラインから逆算した「極限まで無駄のない冬のペース配分」が不可欠です。</p>
+              <p>SFC一般入試の勝敗を分けるのは、もう1科目の「英語」または「数学」の自学自習です。{season.examCountdown}この時期だからこそ、がむしゃらに勉強するのではなく、合格ラインから逆算した「極限まで無駄のない冬のペース配分」が不可欠です。</p>
               <p>佐藤塾では、現状と合格ラインのギャップから逆算し、「あなただけの学習ロードマップ」を作成。「今日は何をすべきか」で迷う時間をゼロにします。</p>
             </div>
             <div className="mt-10 space-y-7">
