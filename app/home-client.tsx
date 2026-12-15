@@ -254,15 +254,26 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
 
           {/* Main Copy */}
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 font-serif tracking-wide leading-snug sm:leading-tight text-balance drop-shadow-lg animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150">
-            {season.start}でも、絶対に間に合わせる。<br className="hidden md:block" />
+            {season.heroHeadline ?? `${season.start}でも、絶対に間に合わせる。`}<br className="hidden md:block" />
             塾長が直接寄り添う1on1指導で掴む、
             <span className="text-5xl sm:text-6xl md:text-7xl lg:text-[6.5rem] text-transparent bg-clip-text bg-gradient-to-r from-[#C5A059] to-[#D4AF37] drop-shadow-none block mt-4 leading-tight">SFC合格。</span>
           </h1>
 
           {/* Sub Copy */}
           <p className="text-base sm:text-lg md:text-xl text-white/90 mb-12 max-w-4xl mx-auto leading-relaxed tracking-wide font-medium animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
-            合格者の8割が、小論文未経験からのスタート。<br className="hidden md:block" />
-            塾長があなたの答案に直接向き合うことで、<br className="hidden md:block" />残り期間での合格圏内に入ることを実現します。
+            {season.heroSub ? (
+              season.heroSub.map((line, i) => (
+                <span key={i}>
+                  {i > 0 && <br className="hidden md:block" />}
+                  {line}
+                </span>
+              ))
+            ) : (
+              <>
+                合格者の8割が、小論文未経験からのスタート。<br className="hidden md:block" />
+                塾長があなたの答案に直接向き合うことで、<br className="hidden md:block" />残り期間での合格圏内に入ることを実現します。
+              </>
+            )}
           </p>
 
           {/* Enhanced CTA Area */}
