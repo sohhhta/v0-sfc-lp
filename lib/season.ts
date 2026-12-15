@@ -18,6 +18,10 @@ export type RoadmapStep = {
 export type SeasonCopy = {
   /** 「11月から」「12月から」など。見出し・タイトルに入る */
   start: string
+  /** トップの大見出し1行目。省略時は「{start}でも、絶対に間に合わせる。」 */
+  heroHeadline?: string
+  /** トップの大見出しの下の文（行ごと）。省略時は通常の文 */
+  heroSub?: string[]
   /** ページのタイトル（検索結果・SNSに出る） */
   metaTitle: string
   /** 検索結果・SNSに出る説明文 */
@@ -28,6 +32,8 @@ export type SeasonCopy = {
   ctaQuestion: string
   /** ロードマップの導入文の2行目 */
   roadmapLead: string
+  /** 英語・数学の学習計画の段落に入る、入試までの残り期間（例：「本番まで残り約2ヶ月半となる」） */
+  examCountdown: string
   steps: [RoadmapStep, RoadmapStep, RoadmapStep]
 }
 
@@ -54,6 +60,7 @@ const NOVEMBER: SeasonCopy = {
   metaDescription: GENERAL_DESCRIPTION,
   weeklyPlanLabel: '11月第2週',
   ctaQuestion: '「11月からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
+  examCountdown: '本番まで残り約3ヶ月となる',
   roadmapLead: '11月以降の残り約3ヶ月で大逆転するための、極限まで無駄を省いた「冬の学習スケジュール」です。',
   steps: [
     {
@@ -75,6 +82,7 @@ const DECEMBER: SeasonCopy = {
     '入試まで残り約2ヶ月半。12月からでも間に合う、慶應SFC（総合政策・環境情報）小論文の直前対策。塾長が1対1で、過去問の添削を入試日まで無制限に返します。直前期パックは入試日までの総額制で、追加費用はかかりません。まずは無料の個別面談と、最大3回・1週間のお試し添削へ。',
   weeklyPlanLabel: '12月第1週',
   ctaQuestion: '「12月からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
+  examCountdown: '本番まで残り約2ヶ月半となる',
   roadmapLead: '12月からの残り約2ヶ月半で大逆転するための、極限まで無駄を省いた「冬の学習スケジュール」です。',
   steps: [
     {
@@ -88,6 +96,40 @@ const DECEMBER: SeasonCopy = {
   ],
 }
 
+// 12/15 塾長の方針：1月は「間に合う」ではなく、「1月の仕上げで得点を伸ばせる」ことと、その結果どんな状態になれるかを訴える
+// （1月から根本的に指導し直すのは難しいため）。入試（2/17・2/18）まで約1ヶ月半
+const JANUARY: SeasonCopy = {
+  start: '1月から',
+  heroHeadline: '1月の仕上げで、小論文の得点を伸ばす。',
+  heroSub: [
+    '今ある力を、本番で点になる答案へ。',
+    '塾長があなたの答案に直接向き合い、',
+    '入試当日、自信を持って書き切れる状態まで引き上げます。',
+  ],
+  metaTitle: '【1月の仕上げで得点を伸ばす】慶應SFC小論文の直前対策｜慶應SFC専門塾 佐藤塾',
+  metaDescription:
+    '入試まで残り約1ヶ月半。1月の仕上げで、慶應SFC（総合政策・環境情報）小論文の得点を伸ばす直前対策。失点の原因を塾長が1対1で洗い出し、初見の問題でも時間内に書き切れる状態まで引き上げます。過去問の添削は入試日まで無制限。直前期パックは入試日までの総額制で、追加費用はかかりません。まずは無料の個別面談と、最大3回・1週間のお試し添削へ。',
+  weeklyPlanLabel: '1月第2週',
+  ctaQuestion: '「今の答案から、本番までにどこまで得点を伸ばせるのか？」と不安な方へ。',
+  examCountdown: '本番まで残り約1ヶ月半となる',
+  roadmapLead: '入試までの残り約1ヶ月半で、失点の原因をつぶし、本番で得点できる答案を書き切れる状態へ引き上げる「直前期の学習スケジュール」です。',
+  steps: [
+    {
+      label: '1月前半',
+      title: '失点の原因を洗い出し、点になる書き方に直す',
+      breakAfter: '洗い出し、',
+      body: '今の答案で点を落としている箇所を塾長が洗い出し、直すべき点を絞り込みます。最大毎日の添削ラリーで一つずつ直し、得点につながる書き方を身につけます。',
+    },
+    { ...STEP_SFC_PAST, label: '1月後半' },
+    {
+      label: '2月〜入試直前',
+      title: '本番と同じ時間で、初見の問題でも書き切れる状態へ',
+      breakAfter: '時間で、',
+      body: '入試直前は、本番と同じ制限時間で通し演習を行います。時間配分を体に覚えさせ、初見の出題でも時間内に答案を書き切れる状態で本番を迎えます。',
+    },
+  ],
+}
+
 /** 登録のない月（1月以降など）。月を名指ししない文言 */
 const FALLBACK: SeasonCopy = {
   start: '今から',
@@ -95,6 +137,7 @@ const FALLBACK: SeasonCopy = {
   metaDescription: GENERAL_DESCRIPTION,
   weeklyPlanLabel: '直前期のある1週間',
   ctaQuestion: '「今からのスタートで、本当にSFCに間に合うのか？」と不安な方へ。',
+  examCountdown: '入試から逆算して動くべき',
   roadmapLead: '入試までの残り期間で大逆転するための、極限まで無駄を省いた「直前期の学習スケジュール」です。',
   steps: [
     {
@@ -112,6 +155,7 @@ const FALLBACK: SeasonCopy = {
 const SEASONS: Partial<Record<number, SeasonCopy>> = {
   11: NOVEMBER,
   12: DECEMBER,
+  1: JANUARY,
 }
 
 /** 日本時間の月（1〜12） */
@@ -128,12 +172,19 @@ export function jstMonth(now: Date = new Date()): number {
  */
 export const DECEMBER_RELEASE_AT = new Date('2026-11-29T00:00:00+09:00')
 
+/**
+ * 1月版（1月の文言・直前期パック226,000円・小論文のみ）を出し始める日時。
+ * 12/15 塾長の決定：料金の切り替えは1/1 0:00ではなく12/29 18:00。この日時以降の12月は、1月として扱う。
+ */
+export const JANUARY_RELEASE_AT = new Date('2026-12-29T18:00:00+09:00')
+
 /** 表示に使う月。確認用：環境変数 SEASON_MONTH=12 でビルドすると12月として表示できる（本番では設定しない） */
 export function effectiveMonth(now: Date = new Date()): number {
   const forced = Number(process.env.SEASON_MONTH)
   if (forced >= 1 && forced <= 12) return forced
   const m = jstMonth(now)
   if (m === 11 && now.getTime() >= DECEMBER_RELEASE_AT.getTime()) return 12
+  if (m === 12 && now.getTime() >= JANUARY_RELEASE_AT.getTime()) return 1
   return m
 }
 

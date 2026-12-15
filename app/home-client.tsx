@@ -254,15 +254,26 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
 
           {/* Main Copy */}
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 font-serif tracking-wide leading-snug sm:leading-tight text-balance drop-shadow-lg animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150">
-            {season.start}でも、絶対に間に合わせる。<br className="hidden md:block" />
+            {season.heroHeadline ?? `${season.start}でも、絶対に間に合わせる。`}<br className="hidden md:block" />
             塾長が直接寄り添う1on1指導で掴む、
             <span className="text-5xl sm:text-6xl md:text-7xl lg:text-[6.5rem] text-transparent bg-clip-text bg-gradient-to-r from-[#C5A059] to-[#D4AF37] drop-shadow-none block mt-4 leading-tight">SFC合格。</span>
           </h1>
 
           {/* Sub Copy */}
           <p className="text-base sm:text-lg md:text-xl text-white/90 mb-12 max-w-4xl mx-auto leading-relaxed tracking-wide font-medium animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
-            合格者の8割が、小論文未経験からのスタート。<br className="hidden md:block" />
-            塾長があなたの答案に直接向き合うことで、<br className="hidden md:block" />残り期間での合格圏内に入ることを実現します。
+            {season.heroSub ? (
+              season.heroSub.map((line, i) => (
+                <span key={i}>
+                  {i > 0 && <br className="hidden md:block" />}
+                  {line}
+                </span>
+              ))
+            ) : (
+              <>
+                合格者の8割が、小論文未経験からのスタート。<br className="hidden md:block" />
+                塾長があなたの答案に直接向き合うことで、<br className="hidden md:block" />残り期間での合格圏内に入ることを実現します。
+              </>
+            )}
           </p>
 
           {/* Enhanced CTA Area */}
@@ -562,7 +573,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                 <h3 className="text-lg lg:text-xl font-bold text-[#800000] leading-snug">塾長とのオンライン面談で、<br className="hidden lg:block" />総括と計画の見直しをします</h3>
               </div>
               <div className="flex-1">
-                <p className="text-[#333333] text-sm lg:text-base leading-relaxed">週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</p>
+                <p className="text-[#333333] text-sm lg:text-base leading-relaxed">{pack?.essayOnly ? <>週に1回程度の面談を実施。<strong className="text-[#800000]">小論文の進捗確認と、本番までの答案の仕上げ方</strong>を一緒に決めます。</> : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}</p>
               </div>
             </div>
 
@@ -608,7 +619,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <h3 className="text-base font-bold text-[#800000] leading-snug">塾長とのオンライン面談で、<br className="hidden lg:block" />総括と計画の見直しをします</h3>
                 </div>
                 <p className="text-[#333333] text-sm leading-relaxed mb-2">
-                  週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。
+                  {pack?.essayOnly ? <>週に1回程度の面談を実施。<strong className="text-[#800000]">小論文の進捗確認と、本番までの答案の仕上げ方</strong>を一緒に決めます。</> : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}
                 </p>
               </div>
               <div className="mx-6 mb-6 aspect-video bg-white border border-slate-200 p-1 rounded-xl flex items-center justify-center">
@@ -720,7 +731,8 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
         </div>
       </section>
 
-      {/* Study Planning Support Section */}
+      {/* Study Planning Support Section（1月以降の直前期パックは小論文のみのため出さない） */}
+      {!pack?.essayOnly && (
       <section className="border-b border-[#E5E7EB] bg-[#FAF9F6] px-4 py-24 md:py-32">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div>
@@ -730,7 +742,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
               <span className="block md:hidden">挫折させない。<br />英語・数学の<br />「徹底的な学習計画PDCA」</span>
             </h2>
             <div className="mt-8 space-y-5 text-base font-medium leading-[1.9] text-[#666666] md:text-lg">
-              <p>SFC一般入試の勝敗を分けるのは、もう1科目の「英語」または「数学」の自学自習です。本番まで残り約3ヶ月となるこの時期だからこそ、がむしゃらに勉強するのではなく、合格ラインから逆算した「極限まで無駄のない冬のペース配分」が不可欠です。</p>
+              <p>SFC一般入試の勝敗を分けるのは、もう1科目の「英語」または「数学」の自学自習です。{season.examCountdown}この時期だからこそ、がむしゃらに勉強するのではなく、合格ラインから逆算した「極限まで無駄のない冬のペース配分」が不可欠です。</p>
               <p>佐藤塾では、現状と合格ラインのギャップから逆算し、「あなただけの学習ロードマップ」を作成。「今日は何をすべきか」で迷う時間をゼロにします。</p>
             </div>
             <div className="mt-10 space-y-7">
@@ -756,6 +768,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
           </div>
         </div>
       </section>
+      )}
 
       {/* Intermediate CTA Section */}
       <section className="py-20 px-4 bg-white relative overflow-hidden border-b border-[#E5E7EB]">
@@ -1028,10 +1041,11 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                 </div>
                 <ul className="space-y-4 mb-6 flex-1 px-2">
                   <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">過去問徹底添削 <span className="font-bold text-[#800000]">無制限</span></span></li>
-                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">塾長オンライン面談（週1回）</span></li>
-                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">直前期の学習戦略・スケジュール管理</span></li>
-                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">塾長直通LINE 質問し放題（入試日まで）</span></li>
+                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">{pack.essayOnly ? '塾長オンライン面談（週1回・小論文）' : '塾長オンライン面談（週1回）'}</span></li>
+                  {!pack.essayOnly && <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">直前期の学習戦略・スケジュール管理</span></li>}
+                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">{pack.essayOnly ? '塾長直通LINE 小論文の質問し放題（入試日まで）' : '塾長直通LINE 質問し放題（入試日まで）'}</span></li>
                 </ul>
+                {pack.essayOnly && <p className="mb-6 px-2 text-xs text-[#666666] leading-relaxed">※1月以降の直前期パックは小論文の指導に絞った内容です。英語・数学の学習計画のサポートは含みません。</p>}
                 <a href="#contact-form" onClick={handleSmoothScroll} className="mt-auto">
                   <Button className="w-full rounded-full bg-[#800000] hover:bg-[#C5A059] text-white h-16 text-base font-bold transition-colors shadow-md whitespace-normal leading-snug">
                     無料で「個別面談 ＆ お試し添削」を体験する

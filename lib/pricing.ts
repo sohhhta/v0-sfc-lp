@@ -33,16 +33,19 @@ export function getMonthlyFee(now: Date = new Date()): number {
  * 12/6 塾長の決定：今年度の受付は直前期パックのみ。月額サブスクリプションプランは
  * 来年度の入試（12〜2月なら2028年度入試）に向けたプランと定義し、パックと月額の比較（「○%お得」）は出さない。
  */
-const PACK_MONTHS: Partial<Record<number, { months: number; start: string; period: string }>> = {
-  12: { months: 3, start: '12月', period: '12月〜2月' },
-  1: { months: 2, start: '1月', period: '1月〜2月' },
-  2: { months: 1, start: '2月', period: '2月' },
+const PACK_MONTHS: Partial<Record<number, { months: number; start: string; period: string; essayOnly: boolean }>> = {
+  12: { months: 3, start: '12月', period: '12月〜2月', essayOnly: false },
+  // 12/15 塾長の決定：1月以降のパックは小論文に絞り、英語・数学の学習計画のサポートは対象外
+  1: { months: 2, start: '1月', period: '1月〜2月', essayOnly: true },
+  2: { months: 1, start: '2月', period: '2月', essayOnly: true },
 }
 
 export type Pack = {
   start: string
   period: string
   months: number
+  /** 小論文のみ（英語・数学の学習計画のサポートは対象外） */
+  essayOnly: boolean
   total: number
   /** 今年度の入試の年度（例：2027年2月の入試＝2027年度入試） */
   examYear: number
