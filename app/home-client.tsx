@@ -10,7 +10,7 @@ import { useState, useEffect } from 'react'
 import { Check, ArrowRight, PenTool, Target, X, Video, ArrowDown, ArrowUp, ArrowLeft, RefreshCcw } from 'lucide-react'
 import Link from 'next/link'
 import type { SeasonCopy } from '@/lib/season'
-import { type Pack, yen, ENROLLMENT_FEE, TICKET_FEE, NEXT_PLAN_TOTAL } from '@/lib/pricing'
+import { type Pack, yen, ENROLLMENT_FEE, TICKET_FEE } from '@/lib/pricing'
 import { FloatingCTA } from '@/components/ui/floating-cta'
 
 // トップページの「よくある質問」。表示とFAQPageの構造化データを、この1か所から作る。
@@ -30,7 +30,7 @@ const homeFaqs: { question: string; answer: string; noSnippet?: boolean }[] = [
   },
   {
     question: '入塾金はかかりますか？',
-    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として50,000円（税抜）をいただいております。今年度の入試に向けた「直前期パック」（12月開始）と「直前添削プラン」（1月4日以降の開始）は、入試日までの総額に入塾金を含みます。「単発プラン（5回分）」をご利用の場合は入塾金は不要です。月額プランはいつでも解約可能です。',
+    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として50,000円（税抜）をいただいております。今年度の入試に向けた「直前期パック」（12月開始）と「直前添削プラン」（1月以降の開始）は、入試日までの総額に入塾金を含みます。「単発プラン（5回分）」をご利用の場合は入塾金は不要です。月額プランはいつでも解約可能です。',
   },
   {
     question: '途中で他のプランに変更できますか？',
@@ -1046,23 +1046,6 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">{pack.essayOnly ? '塾長直通LINE 小論文の質問し放題（入試日まで）' : '塾長直通LINE 質問し放題（入試日まで）'}</span></li>
                 </ul>
                 {pack.essayOnly && <p className="mb-6 px-2 text-xs text-[#666666] leading-relaxed">※小論文の添削に絞ったプランです。週1回のオンライン面談と、英語・数学の学習計画のサポートは含みません。</p>}
-                {!pack.essayOnly && (
-                  <div className="mb-6 px-2">
-                    <p className="text-xs font-bold text-[#333333] mb-2">1月4日以降に始める方は「直前添削プラン」になります</p>
-                    <table className="w-full text-xs text-[#333333] border border-slate-200">
-                      <thead>
-                        <tr className="bg-[#FAF9F6]"><th className="p-2 text-left font-medium"></th><th className="p-2 font-bold text-[#800000]">直前期パック<br />（12月開始）</th><th className="p-2 font-bold">直前添削プラン<br />（1月4日以降）</th></tr>
-                      </thead>
-                      <tbody>
-                        <tr className="border-t border-slate-200"><td className="p-2">総額（入塾金込み）</td><td className="p-2 text-center">{yen(pack.total)}円</td><td className="p-2 text-center">{yen(NEXT_PLAN_TOTAL)}円</td></tr>
-                        <tr className="border-t border-slate-200"><td className="p-2">小論文の添削</td><td className="p-2 text-center">無制限</td><td className="p-2 text-center">無制限</td></tr>
-                        <tr className="border-t border-slate-200"><td className="p-2">週1回のオンライン面談</td><td className="p-2 text-center">あり</td><td className="p-2 text-center">なし</td></tr>
-                        <tr className="border-t border-slate-200"><td className="p-2">英語・数学の学習計画</td><td className="p-2 text-center">あり</td><td className="p-2 text-center">なし</td></tr>
-                        <tr className="border-t border-slate-200"><td className="p-2">LINEでの質問</td><td className="p-2 text-center">何でも</td><td className="p-2 text-center">小論文のみ</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                )}
                 <a href="#contact-form" onClick={handleSmoothScroll} className="mt-auto">
                   <Button className="w-full rounded-full bg-[#800000] hover:bg-[#C5A059] text-white h-16 text-base font-bold transition-colors shadow-md whitespace-normal leading-snug">
                     無料で「個別面談 ＆ お試し添削」を体験する

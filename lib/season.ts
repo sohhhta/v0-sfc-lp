@@ -174,10 +174,9 @@ export const DECEMBER_RELEASE_AT = new Date('2026-11-29T00:00:00+09:00')
 
 /**
  * 1月版（1月の文言と1月の料金）を出し始める日時。
- * 12/25 塾長：12/29 18:00 の切り替えは変えたい（12月入塾の直後に大きく値下がりして見えるため）。年末年始の休み明け 1/4 0:00 にする。
- * この日時より前の1月（1/1〜1/3）は、12月として扱う。
+ * 12/25 塾長の決定：12/29 18:00 ではなく、1/1 0:00（日本時間）に切り替える（暦どおりの月）。
  */
-export const JANUARY_RELEASE_AT = new Date('2027-01-04T00:00:00+09:00')
+export const JANUARY_RELEASE_AT = new Date('2027-01-01T00:00:00+09:00')
 
 /** 表示に使う月。確認用：環境変数 SEASON_MONTH=12 でビルドすると12月として表示できる（本番では設定しない） */
 export function effectiveMonth(now: Date = new Date()): number {
@@ -185,7 +184,6 @@ export function effectiveMonth(now: Date = new Date()): number {
   if (forced >= 1 && forced <= 12) return forced
   const m = jstMonth(now)
   if (m === 11 && now.getTime() >= DECEMBER_RELEASE_AT.getTime()) return 12
-  if (m === 1 && now.getTime() < JANUARY_RELEASE_AT.getTime()) return 12
   return m
 }
 
