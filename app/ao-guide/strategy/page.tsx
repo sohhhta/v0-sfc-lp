@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { ArticleHeader, ArticleContainer, AuthorBox, ArticleNavigation, ArticleHighlight, ArticleCTA } from "@/components/article-ui";
 import { TableOfContents } from "@/components/table-of-contents";
 import { MessageSquare, Target, Lightbulb } from "lucide-react";
+import { phrase } from "@/lib/phrase";
 
 const articleTitle = "慶應SFCのAO入試に「すごい実績」は不要。一般・AO\"二刀流\"が合格の最短距離である理由";
 const articleDescription = "「起業経験や国際大会での入賞がないとSFCのAOは受からない」という誤解を解き、一般入試の小論文対策とAO入試対策がどのように相乗効果を生むのか、その具体的な戦略を解説します。";
@@ -59,7 +60,7 @@ export default function AoStrategyPage() {
     }
   };
 
-  return (
+  return phrase(
     <main className="pt-32 md:pt-40 pb-20 bg-white min-h-screen">
       <script
         type="application/ld+json"
@@ -70,7 +71,7 @@ export default function AoStrategyPage() {
         <ArticleHeader
           theme="ao"
           category="SFC AO入試 対策ガイド"
-          title={<>慶應SFCのAO入試に「すごい実績」は不要。<br className="hidden md:block" />一般・AO&quot;二刀流&quot;が合格の最短距離である理由</>}
+          title={<><span className="md:block">慶應SFCのAO入試に「すごい実績」は不要。</span><span className="md:block">一般・AO&quot;二刀流&quot;が合格の最短距離である理由</span></>}
           readTime={6}
         />
 

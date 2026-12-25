@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { CheckCircle2, Lightbulb, ShieldCheck, ArrowRight, BrainCircuit, UserCheck, GraduationCap, ArrowUpRight, Target, RefreshCw, MessageSquare, FileText, LayoutTemplate, Users, Map } from 'lucide-react';
+import { phrase } from '@/lib/phrase';
 
 function SectionTitle({ children, subtitle }: { children: React.ReactNode; subtitle?: string }) {
   return (
@@ -109,7 +110,7 @@ export default function AoGuidePage() {
     }
   ];
 
-  return (
+  return phrase(
     <div className="min-h-screen bg-background text-slate-900 font-sans leading-relaxed selection:bg-[#C5A059]/30">
       <script
         type="application/ld+json"

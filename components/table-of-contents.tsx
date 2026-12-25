@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { List } from 'lucide-react';
+import { phrase } from '@/lib/phrase';
 
 export interface TocItem {
   id: string;
@@ -25,7 +26,7 @@ export function TableOfContents({ items }: TableOfContentsProps) {
           <li key={index} className="m-0 p-0">
             <Link className="text-slate-700 hover:text-[#800000] hover:underline transition-colors flex items-start gap-2 text-sm md:text-base leading-relaxed" href={`#${item.id}`}>
               <span className="text-[#C5A059] font-bold mt-0.5 flex-shrink-0">•</span>
-              <span>{item.title}</span>
+              <span>{phrase(item.title)}</span>
             </Link>
           </li>
         ))}
