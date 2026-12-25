@@ -4,8 +4,10 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Menu, X, ChevronDown } from 'lucide-react'
+import { useEssayOnlyPlan } from '@/lib/plan-season'
 
 export function Header() {
+  const essayOnly = useEssayOnlyPlan()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const navLinks = [
@@ -87,7 +89,7 @@ export function Header() {
         <div className="flex items-center gap-4">
           <Link href="/#contact-form" className="hidden md:block">
             <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white font-medium">
-              個別面談 ＆ お試し添削を予約する
+              {essayOnly ? '無料の個別面談を予約する' : '個別面談 ＆ お試し添削を予約する'}
             </Button>
           </Link>
 
