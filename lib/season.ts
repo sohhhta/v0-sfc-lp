@@ -180,6 +180,8 @@ export const JANUARY_RELEASE_AT = new Date('2027-01-01T00:00:00+09:00')
 
 /** 表示に使う月。確認用：環境変数 SEASON_MONTH=12 でビルドすると12月として表示できる（本番では設定しない） */
 export function effectiveMonth(now: Date = new Date()): number {
+  // 確認専用ブランチ（demo/january-preview）：常に1月の表示にする。マージしない
+  return 1
   const forced = Number(process.env.SEASON_MONTH)
   if (forced >= 1 && forced <= 12) return forced
   const m = jstMonth(now)
