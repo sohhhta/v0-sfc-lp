@@ -28,23 +28,29 @@ export function getMonthlyFee(now: Date = new Date()): number {
  *
  * 総額 ＝ 88,000円 × 始めた月から入試月（2月）までの月数 ＋ 入塾金
  * （11月までに月額プランで申し込んだ人と同じ総額。先に申し込んだ人が損をしないため）
- * 12月 314,000円・1月 226,000円・2月 138,000円。12月・1月・2月だけ料金表に出る。
+ * 12月 314,000円・2月 138,000円。1月（1/4以降）は直前添削プランとして198,000円（12/25 塾長の決定）。12月・1月・2月だけ料金表に出る。
  *
  * 12/6 塾長の決定：今年度の受付は直前期パックのみ。月額サブスクリプションプランは
  * 来年度の入試（12〜2月なら2028年度入試）に向けたプランと定義し、パックと月額の比較（「○%お得」）は出さない。
  */
-const PACK_MONTHS: Partial<Record<number, { months: number; start: string; period: string; essayOnly: boolean }>> = {
-  12: { months: 3, start: '12月', period: '12月〜2月', essayOnly: false },
-  // 12/15 塾長の決定：1月以降のパックは小論文に絞り、英語・数学の学習計画のサポートは対象外
-  1: { months: 2, start: '1月', period: '1月〜2月', essayOnly: true },
-  2: { months: 1, start: '2月', period: '2月', essayOnly: true },
+const PACK_MONTHS: Partial<Record<number, { name: string; months: number; start: string; period: string; essayOnly: boolean; total?: number }>> = {
+  12: { name: '直前期パック', months: 3, start: '12月', period: '12月〜2月', essayOnly: false },
+  // 12/25 塾長の決定：1月（1/4以降）は「直前添削プラン」。小論文の添削に絞り、週1回の面談と英語・数学の学習計画はなし。198,000円（税抜）
+  1: { name: '直前添削プラン', months: 2, start: '1月', period: '1月〜2月', essayOnly: true, total: 198_000 },
+  // 2月の金額は未決（今は計算式どおりの138,000円）
+  2: { name: '直前添削プラン', months: 1, start: '2月', period: '2月', essayOnly: true },
 }
 
+/** 12月の料金表に並べる、1/4以降のプラン（違いを先に見せるため） */
+export const NEXT_PLAN_TOTAL = 198_000
+
 export type Pack = {
+  /** プラン名（12月：直前期パック、1月以降：直前添削プラン） */
+  name: string
   start: string
   period: string
   months: number
-  /** 小論文のみ（英語・数学の学習計画のサポートは対象外） */
+  /** 小論文の添削のみ（週1回の面談と、英語・数学の学習計画のサポートは対象外） */
   essayOnly: boolean
   total: number
   /** 今年度の入試の年度（例：2027年2月の入試＝2027年度入試） */
@@ -66,7 +72,7 @@ export function upcomingExamYear(now: Date = new Date()): number {
 export function getPack(now: Date = new Date()): Pack | null {
   const p = PACK_MONTHS[effectiveMonth(now)]
   if (!p) return null
-  const total = MONTHLY_FEE_OLD * p.months + ENROLLMENT_FEE
+  const total = p.total ?? MONTHLY_FEE_OLD * p.months + ENROLLMENT_FEE
   const examYear = upcomingExamYear(now)
   return { ...p, total, examYear, nextExamYear: examYear + 1 }
 }

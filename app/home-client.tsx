@@ -10,7 +10,7 @@ import { useState, useEffect } from 'react'
 import { Check, ArrowRight, PenTool, Target, X, Video, ArrowDown, ArrowUp, ArrowLeft, RefreshCcw } from 'lucide-react'
 import Link from 'next/link'
 import type { SeasonCopy } from '@/lib/season'
-import { type Pack, yen, ENROLLMENT_FEE, TICKET_FEE } from '@/lib/pricing'
+import { type Pack, yen, ENROLLMENT_FEE, TICKET_FEE, NEXT_PLAN_TOTAL } from '@/lib/pricing'
 import { FloatingCTA } from '@/components/ui/floating-cta'
 
 // トップページの「よくある質問」。表示とFAQPageの構造化データを、この1か所から作る。
@@ -30,7 +30,7 @@ const homeFaqs: { question: string; answer: string; noSnippet?: boolean }[] = [
   },
   {
     question: '入塾金はかかりますか？',
-    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として50,000円（税抜）をいただいております。12月〜2月に受け付ける、今年度の入試に向けた「直前期パック」は、入試日までの総額に入塾金を含みます。「単発プラン（5回分）」をご利用の場合は入塾金は不要です。月額プランはいつでも解約可能です。',
+    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として50,000円（税抜）をいただいております。今年度の入試に向けた「直前期パック」（12月開始）と「直前添削プラン」（1月4日以降の開始）は、入試日までの総額に入塾金を含みます。「単発プラン（5回分）」をご利用の場合は入塾金は不要です。月額プランはいつでも解約可能です。',
   },
   {
     question: '途中で他のプランに変更できますか？',
@@ -570,10 +570,10 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             <div className="bg-white rounded-2xl p-6 lg:p-8 border-2 border-[#800000]/10 shadow-sm flex flex-col justify-center relative hover:shadow-md transition-shadow h-full">
               <div className="flex items-center gap-3 lg:gap-4 mb-5 border-b border-slate-100 pb-4">
                 <div className="w-10 h-10 bg-[#800000] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0 text-sm lg:text-base">03</div>
-                <h3 className="text-lg lg:text-xl font-bold text-[#800000] leading-snug">塾長とのオンライン面談で、<br className="hidden lg:block" />総括と計画の見直しをします</h3>
+                <h3 className="text-lg lg:text-xl font-bold text-[#800000] leading-snug">{pack?.essayOnly ? <>書き直しを重ねて、<br className="hidden lg:block" />点になる答案に仕上げます</> : <>塾長とのオンライン面談で、<br className="hidden lg:block" />総括と計画の見直しをします</>}</h3>
               </div>
               <div className="flex-1">
-                <p className="text-[#333333] text-sm lg:text-base leading-relaxed">{pack?.essayOnly ? <>週に1回程度の面談を実施。<strong className="text-[#800000]">小論文の進捗確認と、本番までの答案の仕上げ方</strong>を一緒に決めます。</> : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}</p>
+                <p className="text-[#333333] text-sm lg:text-base leading-relaxed">{pack?.essayOnly ? <>添削で指摘された点を直して、再提出します。<strong className="text-[#800000]">本番で点になる答案に届くまで、何度でも塾長が見ます。</strong></> : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}</p>
               </div>
             </div>
 
@@ -616,10 +616,10 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
               <div className="p-6 pb-4 flex-1">
                 <div className="flex items-center gap-4 mb-4 border-b border-slate-100 pb-3">
                   <div className="w-10 h-10 bg-[#800000] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0">03</div>
-                  <h3 className="text-base font-bold text-[#800000] leading-snug">塾長とのオンライン面談で、<br className="hidden lg:block" />総括と計画の見直しをします</h3>
+                  <h3 className="text-base font-bold text-[#800000] leading-snug">{pack?.essayOnly ? <>書き直しを重ねて、<br className="hidden lg:block" />点になる答案に仕上げます</> : <>塾長とのオンライン面談で、<br className="hidden lg:block" />総括と計画の見直しをします</>}</h3>
                 </div>
                 <p className="text-[#333333] text-sm leading-relaxed mb-2">
-                  {pack?.essayOnly ? <>週に1回程度の面談を実施。<strong className="text-[#800000]">小論文の進捗確認と、本番までの答案の仕上げ方</strong>を一緒に決めます。</> : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}
+                  {pack?.essayOnly ? <>添削で指摘された点を直して、再提出します。<strong className="text-[#800000]">本番で点になる答案に届くまで、何度でも塾長が見ます。</strong></> : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}
                 </p>
               </div>
               <div className="mx-6 mb-6 aspect-video bg-white border border-slate-200 p-1 rounded-xl flex items-center justify-center">
@@ -1014,7 +1014,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
       {/* Pricing Section */}
       <section id="pricing" className="py-24 md:py-32 px-4 bg-[#FAF9F6] border-b border-[#E5E7EB] scroll-mt-20">
         <div className="max-w-5xl mx-auto">
-          <SectionTitle subtitle={pack ? `今年度（${pack.examYear}年度入試）に向けたご入塾は「直前期パック」のみの受付です。「月額サブスクリプションプラン」は来年度（${pack.nextExamYear}年度入試）に向けたプランです。金額は全て税抜の表記となっております。` : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。"}>料金プラン</SectionTitle>
+          <SectionTitle subtitle={pack ? `今年度（${pack.examYear}年度入試）に向けたご入塾は「${pack.name}」のみの受付です。「月額サブスクリプションプラン」は来年度（${pack.nextExamYear}年度入試）に向けたプランです。金額は全て税抜の表記となっております。` : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。"}>料金プラン</SectionTitle>
 
           {pack && (
             <div className="mt-16 bg-white border-2 border-[#800000] rounded-3xl shadow-xl overflow-hidden md:grid md:grid-cols-[1fr_1.15fr]">
@@ -1022,7 +1022,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                 <span className="inline-block bg-white text-[#800000] text-xs font-bold px-4 py-1.5 rounded-full tracking-widest shadow-sm mb-4">
                   【本年度 新規受入 残り{remainingSeats}名】
                 </span>
-                <h4 className="text-2xl md:text-3xl font-bold tracking-wide font-serif leading-snug">直前期パック</h4>
+                <h4 className="text-2xl md:text-3xl font-bold tracking-wide font-serif leading-snug">{pack.name}</h4>
                 <p className="text-white/85 text-sm mt-2 font-bold tracking-widest">{pack.start}スタート・入試日まで</p>
                 <p className="text-white/80 text-sm mt-4 font-medium leading-relaxed">今年度のSFC一般入試（{pack.examYear}年2月）を受ける方</p>
                 <div className="mt-8">
@@ -1041,11 +1041,28 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                 </div>
                 <ul className="space-y-4 mb-6 flex-1 px-2">
                   <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">過去問徹底添削 <span className="font-bold text-[#800000]">無制限</span></span></li>
-                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">{pack.essayOnly ? '塾長オンライン面談（週1回・小論文）' : '塾長オンライン面談（週1回）'}</span></li>
+                  {!pack.essayOnly && <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">塾長オンライン面談（週1回）</span></li>}
                   {!pack.essayOnly && <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">直前期の学習戦略・スケジュール管理</span></li>}
                   <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">{pack.essayOnly ? '塾長直通LINE 小論文の質問し放題（入試日まで）' : '塾長直通LINE 質問し放題（入試日まで）'}</span></li>
                 </ul>
-                {pack.essayOnly && <p className="mb-6 px-2 text-xs text-[#666666] leading-relaxed">※1月以降の直前期パックは小論文の指導に絞った内容です。英語・数学の学習計画のサポートは含みません。</p>}
+                {pack.essayOnly && <p className="mb-6 px-2 text-xs text-[#666666] leading-relaxed">※小論文の添削に絞ったプランです。週1回のオンライン面談と、英語・数学の学習計画のサポートは含みません。</p>}
+                {!pack.essayOnly && (
+                  <div className="mb-6 px-2">
+                    <p className="text-xs font-bold text-[#333333] mb-2">1月4日以降に始める方は「直前添削プラン」になります</p>
+                    <table className="w-full text-xs text-[#333333] border border-slate-200">
+                      <thead>
+                        <tr className="bg-[#FAF9F6]"><th className="p-2 text-left font-medium"></th><th className="p-2 font-bold text-[#800000]">直前期パック<br />（12月開始）</th><th className="p-2 font-bold">直前添削プラン<br />（1月4日以降）</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr className="border-t border-slate-200"><td className="p-2">総額（入塾金込み）</td><td className="p-2 text-center">{yen(pack.total)}円</td><td className="p-2 text-center">{yen(NEXT_PLAN_TOTAL)}円</td></tr>
+                        <tr className="border-t border-slate-200"><td className="p-2">小論文の添削</td><td className="p-2 text-center">無制限</td><td className="p-2 text-center">無制限</td></tr>
+                        <tr className="border-t border-slate-200"><td className="p-2">週1回のオンライン面談</td><td className="p-2 text-center">あり</td><td className="p-2 text-center">なし</td></tr>
+                        <tr className="border-t border-slate-200"><td className="p-2">英語・数学の学習計画</td><td className="p-2 text-center">あり</td><td className="p-2 text-center">なし</td></tr>
+                        <tr className="border-t border-slate-200"><td className="p-2">LINEでの質問</td><td className="p-2 text-center">何でも</td><td className="p-2 text-center">小論文のみ</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                )}
                 <a href="#contact-form" onClick={handleSmoothScroll} className="mt-auto">
                   <Button className="w-full rounded-full bg-[#800000] hover:bg-[#C5A059] text-white h-16 text-base font-bold transition-colors shadow-md whitespace-normal leading-snug">
                     無料で「個別面談 ＆ お試し添削」を体験する
@@ -1425,9 +1442,9 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                         required
                       >
                         <option value="">プランを選択してください</option>
-{pack && <option value="pack">直前期パック（{pack.start}スタート）</option>}
-<option value="monthly">{pack ? `月額サブスクリプションプラン（来年度・${pack.nextExamYear}年度入試向け）` : '月額サブスクリプションプラン'}</option>
+{pack && <option value="pack">{pack.name}（{pack.start}スタート）</option>}
   <option value="ticket">単発プラン（5回分）</option>
+<option value="monthly">{pack ? `月額サブスクリプションプラン（来年度・${pack.nextExamYear}年度入試向け）` : '月額サブスクリプションプラン'}</option>
                         <option value="undecided">まだ決めていない（面談後に相談したい）</option>
                       </select>
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#666666]">
