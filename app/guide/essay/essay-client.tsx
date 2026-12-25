@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { Check, ArrowRight, PenTool, FileSearch, BrainCircuit, MessageSquare, LightbulbOff } from 'lucide-react'
 import { ArticleNavigation } from '@/components/article-ui';
+import { phrase } from '@/lib/phrase';
 
 const ESSAY_ARTICLES = [
   { href: '/guide/logic-writing', label: '実践編', title: '合格点に届かない理由とロジカルライティング', desc: '設問の把握・論理的な構成・体系的な解答の手順' },
@@ -57,7 +58,7 @@ export default function EssayGuidePage() {
     "mainEntityOfPage": "https://www.sfc-satojuku.com/guide/essay"
   };
 
-  return (
+  return phrase(
     <div className="min-h-screen bg-background text-slate-900 font-sans leading-relaxed selection:bg-[#C5A059]/30">
       {/* Google構造化データの流し込み */}
       <script

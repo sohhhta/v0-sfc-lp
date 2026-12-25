@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, BookOpen } from "lucide-react";
+import { phrase } from "@/lib/phrase";
 
 export const metadata: Metadata = {
   title: "慶應SFC小論文 対策記事一覧｜書き方・時間配分・資料読解・過去問 | 慶應SFC専門塾 佐藤塾",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default function EssayArticlesPortal() {
-  return (
+  return phrase(
     <main className="min-h-screen bg-slate-50 py-16 md:py-24">
       <div className="container mx-auto px-4 max-w-5xl">
         {/* ヘッダーセクション */}

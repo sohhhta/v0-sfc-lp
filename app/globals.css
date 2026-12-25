@@ -149,11 +149,28 @@ html, body {
     text-wrap: pretty;
   }
 
+  /* 見出し・ボタン・中央ぞろえの短い文は、各行の長さをそろえる（最後の行に数文字だけ残さない） */
+  h1, h2, h3, h4, button, summary,
+  p.text-center, .text-center > p {
+    text-wrap: balance;
+  }
+
   @media (max-width: 639px) {
     body {
       line-height: 1.9;
     }
   }
+}
+
+/* 文節の切れ目（lib/phrase.tsx が入れる <wbr>）だけで改行する。1つの文節が幅に収まらないときだけ途中で改行 */
+.phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 1行に保つ指定の中では、文節の切れ目でも改行しない */
+.whitespace-nowrap wbr {
+  display: none;
 }
 
 @keyframes fadeInOut {

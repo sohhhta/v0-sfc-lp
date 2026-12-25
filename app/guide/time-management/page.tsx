@@ -3,6 +3,7 @@ import { ArticleHeader, ArticleContainer, AuthorBox, EssayCTA, TableOfContents, 
 import { Button } from "@/components/ui/button";
 import { Clock, Pencil, BrainCircuit, AlertTriangle } from "lucide-react";
 import Link from "next/link";
+import { phrase } from "@/lib/phrase";
 
 const tocItems = [
   { id: "sec1", label: "黄金の時間配分：40分・60分・20分" },
@@ -36,13 +37,13 @@ export const metadata: Metadata = {
 };
 
 export default function TimeManagementPage() {
-  return (
+  return phrase(
     <main className="pt-32 md:pt-40 pb-20 bg-white min-h-screen">
       <ArticleContainer>
         <ArticleHeader
           theme="essay"
           category="SFC小論文 対策ガイド"
-          title={<>【時間配分編】120分をどう使う？<br className="hidden md:block" />構成メモ作成から執筆までの最適タイムマネジメント</>}
+          title={<><span className="md:block">【時間配分編】120分をどう使う？</span><span className="md:block">構成メモ作成から執筆までの最適タイムマネジメント</span></>}
           readTime={7}
         />
 
