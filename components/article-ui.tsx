@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { LayoutGrid, Clock } from "lucide-react";
+import { ByPlan } from '@/lib/plan-season'
 
 // 記事全体のレイアウト幅を一元管理するコンテナ
 export function ArticleContainer({ children }: { children: React.ReactNode }) {
@@ -216,7 +217,7 @@ export const EssayCTA = () => (
       この記事の内容を、あなたの答案で確かめませんか
     </h2>
     <p className="text-sm md:text-base leading-relaxed text-white/85 mb-8">
-      無料体験（最大3回・1週間のお試し添削）で、塾長があなたの答案に直接赤ペンを入れます。<br className="hidden md:block" />
+      <ByPlan dec={<>無料体験（最大3回・1週間のお試し添削）で、塾長があなたの答案に直接赤ペンを入れます。<br className="hidden md:block" /></>} jan={<>無料の個別面談で、あなたの答案の課題と、入試までに直すべき点を塾長がお伝えします。<br className="hidden md:block" />来年度の入試に向けた方は、1週間の無料体験（最大3回のお試し添削）もご利用いただけます。<br className="hidden md:block" /></>} />
       オンラインなので、全国どこからでも受講できます。
     </p>
     <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -224,7 +225,7 @@ export const EssayCTA = () => (
         href="/#contact-form"
         className="inline-block bg-[#C5A059] hover:bg-[#b38f48] text-[#002147] font-bold text-base px-8 py-4 rounded-full transition-colors shadow-lg"
       >
-        無料の個別面談＆お試し添削を申し込む
+        <ByPlan dec="無料の個別面談＆お試し添削を申し込む" jan="無料の個別面談を申し込む" />
       </Link>
       <Link
         href="/#pricing"

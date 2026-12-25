@@ -3,8 +3,10 @@
 import React, { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { remainingSeats } from '@/lib/site-config'
+import { useEssayOnlyPlan } from '@/lib/plan-season'
 
 export function FloatingCTA() {
+  const essayOnly = useEssayOnlyPlan()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -66,7 +68,7 @@ export function FloatingCTA() {
           onClick={handleScrollToForm}
           className="w-full h-14 bg-[#800000] hover:bg-[#600000] text-white font-bold text-base shadow-[0_4px_16px_rgba(128,0,0,0.35)] rounded-lg tracking-wide active:scale-[0.98] transition-transform"
         >
-          無料で「個別面談 ＆ お試し添削」を体験する
+          {essayOnly ? '無料の個別面談を予約する' : '無料で「個別面談 ＆ お試し添削」を体験する'}
         </Button>
       </div>
 
@@ -80,9 +82,9 @@ export function FloatingCTA() {
       >
         <div className="bg-white/98 backdrop-blur-sm p-6 rounded-xl shadow-[0_12px_40px_rgba(0,33,71,0.18)] border-2 border-[#C5A059]/40 text-left w-[340px] animate-in fade-in duration-300">
           {/* メリット訴求：新規枠の希少性 */}
-          <span className="inline-block text-[11px] font-bold text-[#800000] bg-[#800000]/5 border border-[#800000]/20 px-2.5 py-0.5 rounded-sm tracking-wider uppercase mb-3">
+          {!essayOnly && <span className="inline-block text-[11px] font-bold text-[#800000] bg-[#800000]/5 border border-[#800000]/20 px-2.5 py-0.5 rounded-sm tracking-wider uppercase mb-3">
             【今年度新規受入人数】 残り{remainingSeats}名
-          </span>
+          </span>}
           
           {/* ベネフィット訴求：2人に1人が合格する戦略の直接提案 */}
           <h4 className="text-base font-serif font-bold text-[#002147] mb-2 leading-snug">
@@ -98,7 +100,7 @@ export function FloatingCTA() {
             onClick={handleScrollToForm}
             className="w-full bg-[#800000] hover:bg-[#002147] text-white font-bold text-sm py-4 h-auto shadow-md transition-all duration-200 tracking-wider"
           >
-            個別面談 ＆ お試し添削を予約する
+            {essayOnly ? '無料の個別面談を予約する' : '個別面談 ＆ お試し添削を予約する'}
           </Button>
         </div>
       </div>

@@ -108,7 +108,7 @@ const JANUARY: SeasonCopy = {
   ],
   metaTitle: '【1月の仕上げで得点を伸ばす】慶應SFC小論文の直前対策｜慶應SFC専門塾 佐藤塾',
   metaDescription:
-    '入試まで残り約1ヶ月半。1月の仕上げで、慶應SFC（総合政策・環境情報）小論文の得点を伸ばす直前対策。失点の原因を塾長が1対1で洗い出し、初見の問題でも時間内に書き切れる状態まで引き上げます。過去問の添削は入試日まで無制限。直前期パックは入試日までの総額制で、追加費用はかかりません。まずは無料の個別面談と、最大3回・1週間のお試し添削へ。',
+    '入試まで残り約1ヶ月半。1月の仕上げで、慶應SFC（総合政策・環境情報）小論文の得点を伸ばす直前対策。失点の原因を塾長が1対1で洗い出し、初見の問題でも時間内に書き切れる状態まで引き上げます。過去問の添削は入試日まで無制限。直前添削プランは入試日までの総額制で、追加費用はかかりません。まずは無料の個別面談へ。',
   weeklyPlanLabel: '1月第2週',
   ctaQuestion: '「今の答案から、本番までにどこまで得点を伸ばせるのか？」と不安な方へ。',
   examCountdown: '本番まで残り約1ヶ月半となる',
@@ -173,10 +173,10 @@ export function jstMonth(now: Date = new Date()): number {
 export const DECEMBER_RELEASE_AT = new Date('2026-11-29T00:00:00+09:00')
 
 /**
- * 1月版（1月の文言・直前期パック226,000円・小論文のみ）を出し始める日時。
- * 12/15 塾長の決定：料金の切り替えは1/1 0:00ではなく12/29 18:00。この日時以降の12月は、1月として扱う。
+ * 1月版（1月の文言と1月の料金）を出し始める日時。
+ * 12/25 塾長の決定：12/29 18:00 ではなく、1/1 0:00（日本時間）に切り替える（暦どおりの月）。
  */
-export const JANUARY_RELEASE_AT = new Date('2026-12-29T18:00:00+09:00')
+export const JANUARY_RELEASE_AT = new Date('2027-01-01T00:00:00+09:00')
 
 /** 表示に使う月。確認用：環境変数 SEASON_MONTH=12 でビルドすると12月として表示できる（本番では設定しない） */
 export function effectiveMonth(now: Date = new Date()): number {
@@ -184,7 +184,6 @@ export function effectiveMonth(now: Date = new Date()): number {
   if (forced >= 1 && forced <= 12) return forced
   const m = jstMonth(now)
   if (m === 11 && now.getTime() >= DECEMBER_RELEASE_AT.getTime()) return 12
-  if (m === 12 && now.getTime() >= JANUARY_RELEASE_AT.getTime()) return 1
   return m
 }
 
