@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { remainingSeats } from '@/lib/site-config'
+import { ByPlan } from '@/lib/plan-season'
 import { Check, ShieldCheck, GraduationCap, Laptop } from 'lucide-react'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -407,9 +408,9 @@ export default function CoursePage() {
             塾長が直接、プラン選択のサポートを行いますので、お気軽にお申し込みください。
           </p>
 
-          <p className="text-sm text-[#800000] mb-6">
+          <ByPlan dec={<p className="text-sm text-[#800000] mb-6">
             ※一人ひとりの指導密度を保つため、今年度の新規受付は<span className="font-bold">残り{remainingSeats}名</span>となっております
-          </p>
+          </p>} jan={null} />
 
           <Link href="/#contact-form">
             <Button size="lg" className="bg-[#800000] hover:bg-[#C5A059] text-white text-base md:text-lg font-bold px-8 md:px-12 py-6 md:py-7 h-auto shadow-[0_4px_24px_rgba(0,33,71,0.5)] hover:shadow-[0_8px_32px_rgba(197,160,89,0.45)] transition-all duration-300 hover:scale-105 border-2 border-transparent hover:border-[#C5A059]">
