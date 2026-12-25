@@ -307,12 +307,12 @@ export default function AoGuidePage() {
                 <span className="text-xs font-bold tracking-widest uppercase">SOLUTION METHOD 02</span>
               </div>
               <p className="text-base md:text-lg text-[#333333] leading-loose">
-                AIによる壁打ちは、合格のための「第一歩」に過ぎません。多くの受験生が「ツールを使ってそれらしい書類を整えて終わり」にする中、佐藤塾が驚異的な合格率を叩き出せる真の理由は、**「アウトプットをもとにした、塾長との徹底的な対話と反復」**にあります。
+                AIによる壁打ちは、合格のための「第一歩」に過ぎません。多くの受験生が「ツールを使ってそれらしい書類を整えて終わり」にする中、佐藤塾が驚異的な合格率を叩き出せる真の理由は、<strong className="text-[#002147]">「アウトプットをもとにした、塾長との徹底的な対話と反復」</strong>にあります。
               </p>
               <p className="text-base md:text-lg text-[#333333] leading-loose">
                 AIを駆使して限界まで高速に具体化された書類を机の上に置き、そこから本当の「佐藤塾の指導」が始まります。
                 「本当にこのアプローチで課題を解決できるのか？」「なぜ他の大学ではなく、SFCでなければならないのか？」
-                塾長が1on1で投げかける本質的な問いに対し、自らの頭で調査し、自らの言葉で明文化する。この泥臭いブラッシュアップの往復の中で、書類は「借り物の綺麗な言葉」から、4年間走り続けられる**「あなた自身の腑に落ちた確信」**へと昇華します。
+                塾長が1on1で投げかける本質的な問いに対し、自らの頭で調査し、自らの言葉で明文化する。この泥臭いブラッシュアップの往復の中で、書類は「借り物の綺麗な言葉」から、4年間走り続けられる<strong className="text-[#002147]">「あなた自身の腑に落ちた確信」</strong>へと昇華します。
               </p>
               <div className="bg-white border-l-4 border-[#C5A059] px-6 py-4 rounded-r-lg shadow-md border border-slate-100">
                 <p className="text-sm font-bold text-[#002147] leading-relaxed">
