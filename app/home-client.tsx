@@ -287,7 +287,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-500"></span>
                 </span>
                 <p className="text-white text-sm sm:text-base font-bold tracking-wider leading-snug text-center">
-                  一人ひとりへの指導の質を守るため、<br className="sm:hidden md:block" />今年度の直前対策パックの受付は<span className="text-[#C5A059] text-lg sm:text-xl ml-1 border-b border-[#C5A059]">残り{remainingSeats}名</span>
+                  一人ひとりへの指導の質を守るため、<br className="sm:hidden md:block" />今年度の{pack?.essayOnly ? `「${pack.name}」` : '直前対策パック'}の受付は<span className="text-[#C5A059] text-lg sm:text-xl ml-1 border-b border-[#C5A059]">残り{remainingSeats}名</span>
                 </p>
               </div>
 
@@ -1014,7 +1014,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
       {/* Pricing Section */}
       <section id="pricing" className="py-24 md:py-32 px-4 bg-[#FAF9F6] border-b border-[#E5E7EB] scroll-mt-20">
         <div className="max-w-5xl mx-auto">
-          <SectionTitle subtitle={pack ? `今年度（${pack.examYear}年度入試）に向けたご入塾は「${pack.name}」のみの受付です。「月額サブスクリプションプラン」は来年度（${pack.nextExamYear}年度入試）に向けたプランです。金額は全て税抜の表記となっております。` : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。"}>料金プラン</SectionTitle>
+          <SectionTitle subtitle={pack ? (pack.essayOnly ? `今年度（${pack.examYear}年度入試）に向けたご入塾は「${pack.name}」または「単発プラン（5回分）」での受付です。` : `今年度（${pack.examYear}年度入試）に向けたご入塾は「${pack.name}」のみの受付です。`) + `「月額サブスクリプションプラン」は来年度（${pack.nextExamYear}年度入試）に向けたプランです。金額は全て税抜の表記となっております。` : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。"}>料金プラン</SectionTitle>
 
           {pack && (
             <div className="mt-16 bg-white border-2 border-[#800000] rounded-3xl shadow-xl overflow-hidden md:grid md:grid-cols-[1fr_1.15fr]">
@@ -1123,7 +1123,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             <div className="flex flex-col bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden relative h-full">
               <div className="bg-slate-100 text-[#002147] px-6 py-8 text-center flex flex-col items-center justify-center min-h-[180px]">
                 <h4 className="text-xl md:text-2xl font-bold tracking-wide font-serif leading-snug">単発プラン（5回分）</h4>
-                <p className="text-[#666666] text-sm mt-3 font-medium">他塾と併用・伸び悩みを解消したい方</p>
+                <p className="text-[#666666] text-sm mt-3 font-medium">{pack?.essayOnly ? '国立大学志望でSFCを併願する方・他塾と併用したい方' : '他塾と併用・伸び悩みを解消したい方'}</p>
               </div>
 
               <div className="flex-1 flex flex-col p-8 md:p-12">
