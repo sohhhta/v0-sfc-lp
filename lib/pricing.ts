@@ -33,12 +33,12 @@ export function getMonthlyFee(now: Date = new Date()): number {
  * 12/6 塾長の決定：今年度の受付は直前期パックのみ。月額サブスクリプションプランは
  * 来年度の入試（12〜2月なら2028年度入試）に向けたプランと定義し、パックと月額の比較（「○%お得」）は出さない。
  */
-const PACK_MONTHS: Partial<Record<number, { name: string; months: number; start: string; period: string; essayOnly: boolean; total?: number }>> = {
+const PACK_MONTHS: Partial<Record<number, { name: string; months: number; start: string; period: string; essayOnly: boolean; total?: number; tickets?: number }>> = {
   12: { name: '直前期パック', months: 3, start: '12月', period: '12月〜2月', essayOnly: false },
   // 12/25 塾長の決定：1月（1/1 0:00から）は「直前添削プラン」。小論文の添削に絞り、週1回の面談と英語・数学の学習計画はなし。198,000円（税抜）
   1: { name: '直前添削プラン', months: 2, start: '1月', period: '1月〜2月', essayOnly: true, total: 198_000 },
-  // 2月の金額は未決（今は計算式どおりの138,000円）
-  2: { name: '直前添削プラン', months: 1, start: '2月', period: '2月', essayOnly: true },
+  // 12/28 塾長の決定：2月（2/1 0:00から）は直前添削プランと単発プランを1つにまとめ、「最後の仕上げ」の5回分の添削プランだけにする。79,800円（税抜の扱い。税込かは塾長に確認中）。入塾金なし
+  2: { name: '最後の仕上げプラン', months: 1, start: '2月', period: '2月', essayOnly: true, total: 79_800, tickets: 5 },
 }
 
 export type Pack = {
@@ -50,6 +50,8 @@ export type Pack = {
   /** 小論文の添削のみ（週1回の面談と、英語・数学の学習計画のサポートは対象外） */
   essayOnly: boolean
   total: number
+  /** 添削の回数（2月の「最後の仕上げプラン」は5回）。ないときは入試日まで無制限。回数制のプランは入塾金なしで、単発プランの枠は出さない */
+  tickets?: number
   /** 今年度の入試の年度（例：2027年2月の入試＝2027年度入試） */
   examYear: number
   /** 月額サブスクリプションプランの対象となる来年度の入試の年度（例：2028） */
