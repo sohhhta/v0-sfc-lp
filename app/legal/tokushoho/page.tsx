@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 }
 
 // 12/28：面談なしでWebから申し込める「最後の仕上げプラン」（通信販売）のために置く。
-// 【要記入】は塾長に入れていただく項目。全部埋まるまでマージしない
+// 事業者の情報は lib/final-plan.ts の BUSINESS（12/28 塾長が了承）。マージは消費生活センターか弁護士の確認のあと
 const ROWS: [string, string][] = [
   ['販売事業者', BUSINESS.seller],
   ['運営責任者', BUSINESS.manager],
