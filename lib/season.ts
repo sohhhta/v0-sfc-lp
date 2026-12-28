@@ -1,3 +1,4 @@
+import { finalPlanStatus } from './final-plan'
 /**
  * 時期によって変わるトップページの文言（「11月からでも」など）
  *
@@ -200,5 +201,7 @@ export function effectiveMonth(now: Date = new Date()): number {
 }
 
 export function getSeason(now: Date = new Date()): SeasonCopy {
+  // 2/8以降（最後の仕上げプランの締切後）は、プラン名の入らない共通の文言に戻す
+  if (effectiveMonth(now) === 2 && finalPlanStatus(now) === 'closed') return FALLBACK
   return SEASONS[effectiveMonth(now)] ?? FALLBACK
 }
