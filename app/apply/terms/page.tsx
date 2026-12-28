@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 }
 
-// 【要確認】規約の文言は案。会費ペイに登録する規約と同じ内容にする
+// 規約の文言（12/28 塾長がおすすめ案で了承。消費生活センターか弁護士の確認前）。会費ペイに登録する規約と同じ内容にする
 const ARTICLES: [string, string][] = [
   ['第1条（対象）', `この規約は、佐藤塾（以下「当塾」）の「${FINAL_PLAN.name}（${FINAL_PLAN.tickets}回分）」（以下「本プラン」）に適用します。`],
   ['第2条（内容）', `${FINAL_PLAN_TERMS.content}を提供します。${FINAL_PLAN_TERMS.counting}${FINAL_PLAN_TERMS.notIncluded}`],
