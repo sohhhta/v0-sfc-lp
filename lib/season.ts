@@ -1,3 +1,4 @@
+import { finalPlanStatus } from './final-plan'
 /**
  * 時期によって変わるトップページの文言（「11月からでも」など）
  *
@@ -151,11 +152,21 @@ const FALLBACK: SeasonCopy = {
   ],
 }
 
+// 12/28 塾長の決定：2月は「最後の仕上げプラン（5回分）」だけ。ロードマップなどは共通の文言のまま、ページの説明文だけ2月向けにする
+const FEBRUARY: SeasonCopy = {
+  ...FALLBACK,
+  start: '2月から',
+  metaTitle: '【入試直前の最後の仕上げ】慶應SFC小論文の添削5回分｜慶應SFC専門塾 佐藤塾',
+  metaDescription:
+    '慶應SFC（総合政策・環境情報）の入試直前、最後の仕上げに。塾長が1対1で、過去問やテーマの答案を5回分添削し、本番で点になる答案に仕上げます。「最後の仕上げプラン（5回分）」は入塾金不要。まずは無料の個別面談へ。',
+}
+
 /** キーは月（1〜12） */
 const SEASONS: Partial<Record<number, SeasonCopy>> = {
   11: NOVEMBER,
   12: DECEMBER,
   1: JANUARY,
+  2: FEBRUARY,
 }
 
 /** 日本時間の月（1〜12） */
@@ -188,5 +199,7 @@ export function effectiveMonth(now: Date = new Date()): number {
 }
 
 export function getSeason(now: Date = new Date()): SeasonCopy {
+  // 2/8以降（最後の仕上げプランの締切後）は、プラン名の入らない共通の文言に戻す
+  if (effectiveMonth(now) === 2 && finalPlanStatus(now) === 'closed') return FALLBACK
   return SEASONS[effectiveMonth(now)] ?? FALLBACK
 }

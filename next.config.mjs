@@ -26,8 +26,8 @@ const nextConfig = {
       { source: '/%E6%85%B6%E6%87%89sfc%E5%B0%8F%E8%AB%96%E6%96%87%E3%81%AE%E5%AD%A6%E9%83%A8%E5%88%A5%E3%83%86%E3%83%BC%E3%83%9E%E3%81%A8%E5%AF%BE%E7%AD%96%E6%96%B9%E6%B3%95%E3%82%92%E5%BE%B9%E5%BA%95%E8%A7%A3', destination: '/guide/essay', permanent: true },
       { source: '/%E6%85%B6%E6%87%89sfc%E5%B0%8F%E8%AB%96%E6%96%87%E3%81%AE%E9%9B%A3%E6%98%93%E5%BA%A6%E3%81%AF', destination: '/guide/essay', permanent: true },
       {
-        // 除外リスト：ao-guide を追加
-        source: '/:path((?!_next|api|course|results|guide|ao-guide|sitemap.xml|robots\\.txt|favicon\\.png|favicon\\.ico|icon\\.png|apple-icon\\.png|logo\\.png|logo-mark\\.png|og-image\\.png|hero\\.jpg|jukucho\\.jpg|signature\\.png|fv-coaching\\.jpg).+)',
+        // 除外リスト：ao-guide を追加。12/28 2月の申込ページ（apply）と特商法の表記（legal）を追加
+        source: '/:path((?!_next|api|course|results|guide|ao-guide|apply|legal|sitemap.xml|robots\\.txt|favicon\\.png|favicon\\.ico|icon\\.png|apple-icon\\.png|logo\\.png|logo-mark\\.png|og-image\\.png|hero\\.jpg|jukucho\\.jpg|signature\\.png|fv-coaching\\.jpg).+)',
         destination: '/',
         permanent: true,
       },
