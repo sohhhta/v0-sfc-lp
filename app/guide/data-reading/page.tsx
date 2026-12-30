@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { ArticleHeader, ArticleContainer, AuthorBox, EssayCTA, ArticleNavigation } from "@/components/article-ui";
 import { TableOfContents } from "@/components/table-of-contents";
 import { MessageSquare, Target, Lightbulb, CheckCircle2 } from "lucide-react";
+import { phrase } from "@/lib/phrase";
 
 const articleTitle = "【資料読解編】SFC小論文の膨大な資料から使えるデータを瞬時に見抜くテクニック";
 const articleDescription = "総合政策・環境情報学部で出題される大量のグラフや文章。すべてを読もうとして時間切れになる受験生へ、自分の主張を補強する「エビデンス」だけを素早く抽出する読解法を解説します。";
@@ -37,12 +38,12 @@ const tocItems = [
 ];
 
 export default function DataReadingPage() {
-  return (
+  return phrase(
     <main className="pt-32 md:pt-40 pb-20 bg-white min-h-screen">
       <ArticleContainer>
         <ArticleHeader
           category="SFC小論文 対策ガイド"
-          title={<>【資料読解編】膨大な資料から使えるデータを<br className="hidden md:block" />瞬時に見抜くテクニック</>}
+          title={<><span className="md:block">【資料読解編】膨大な資料から使えるデータを</span><span className="md:block">瞬時に見抜くテクニック</span></>}
           readTime={6}
         />
 

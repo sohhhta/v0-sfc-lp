@@ -11,6 +11,7 @@ import {
   ArticleNavigation,
   AuthorBox,
 } from "@/components/article-ui";
+import { phrase } from "@/lib/phrase";
 
 const tocItems = [
   { id: "sec1", label: "ありがちなNG例：「夢を語るポエム」からの脱却" },
@@ -63,7 +64,7 @@ export default function StatementPage() {
     mainEntityOfPage: "https://www.sfc-satojuku.com/ao-guide/statement",
   };
 
-  return (
+  return phrase(
     <div className="min-h-screen bg-white">
       <script
         type="application/ld+json"
@@ -77,9 +78,8 @@ export default function StatementPage() {
             category="SFC AO入試 対策ガイド"
             title={
               <>
-                【志望理由書編】SFC教授の心を動かす
-                <br className="hidden md:block" />
-                「志望理由書」の書き方と構成
+                <span className="md:block">【志望理由書編】SFC教授の心を動かす</span>
+                <span className="md:block">「志望理由書」の書き方と構成</span>
               </>
             }
             readTime={6}
@@ -250,7 +250,7 @@ export default function StatementPage() {
                 志望理由書の構成で行き詰まっている方、自分のアイデアがSFCで通用するか不安な方。無料相談で、あなたの志望理由書の「論理の穴」を明確にします。
               </p>
               <Link href="/#contact-form">
-                <Button className="bg-[#C5A059] hover:bg-[#B48F48] text-[#002147] font-bold py-7 px-12 text-lg rounded-none">
+                <Button className="bg-[#C5A059] hover:bg-[#B48F48] text-[#002147] font-bold h-auto whitespace-normal py-4 px-6 sm:px-12 text-lg rounded-none">
                   無料相談・体験授業を予約する
                 </Button>
               </Link>

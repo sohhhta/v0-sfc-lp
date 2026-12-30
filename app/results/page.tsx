@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { Button } from '@/components/ui/button'
 import { Check, PenTool, AlertCircle, ArrowRight, CheckCircle2 } from 'lucide-react'
 import Link from 'next/link'
+import { phrase } from '@/lib/phrase'
 
 export const metadata: Metadata = {
   title: "合格実績 | 慶應SFC専門塾 佐藤塾",
@@ -68,7 +69,7 @@ export default function ResultsPage() {
     }
   };
 
-  return (
+  return phrase(
     <div className="min-h-screen bg-background">
       <script
         type="application/ld+json"

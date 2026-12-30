@@ -12,6 +12,7 @@ import Link from 'next/link'
 import type { SeasonCopy } from '@/lib/season'
 import { type Pack, yen, ENROLLMENT_FEE, TICKET_FEE } from '@/lib/pricing'
 import { FloatingCTA } from '@/components/ui/floating-cta'
+import { phrase } from '@/lib/phrase'
 
 // トップページの「よくある質問」。表示とFAQPageの構造化データを、この1か所から作る。
 // noSnippet: true の項目は検索スニペットに出さない設定（data-nosnippet）のため、構造化データにも含めない。
@@ -30,7 +31,7 @@ const homeFaqs: { question: string; answer: string; noSnippet?: boolean }[] = [
   },
   {
     question: '入塾金はかかりますか？',
-    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として50,000円（税抜）をいただいております。今年度の入試に向けたプラン（「直前期パック」など）は、入試日までの総額に入塾金を含みます。「単発プラン（5回分）」をご利用の場合は入塾金は不要です。月額プランはいつでも解約可能です。',
+    answer: '「月額サブスクリプションプラン」をご契約の場合は、初回に入塾金として50,000円（税抜）をいただいております。今年度の入試に向けたプラン（「直前期パック」など）は、入試日までの総額に入塾金を含みます。回数制のプラン（「単発プラン（5回分）」など）は入塾金は不要です。月額プランはいつでも解約可能です。',
   },
   {
     question: '途中で他のプランに変更できますか？',
@@ -51,7 +52,7 @@ function SectionTitle({ children, subtitle }: { children: React.ReactNode; subti
         {children}
       </h3>
       {subtitle && (
-        <p className="text-[#333333] mt-5 text-base md:text-lg leading-relaxed max-w-3xl mx-auto font-medium">{subtitle}</p>
+        <p className="text-[#333333] mt-5 text-base md:text-lg leading-relaxed max-w-3xl mx-auto font-medium">{phrase(subtitle)}</p>
       )}
       <div className="flex items-center justify-center gap-6 mt-6">
         <div className="h-px w-16 bg-[#002147]/60" />
@@ -62,16 +63,15 @@ function SectionTitle({ children, subtitle }: { children: React.ReactNode; subti
   )
 }
 
-// ロードマップの見出し（PC版は breakAfter の位置で改行）
+// ロードマップの見出し（PC版は breakAfter の位置で改行。それぞれの行は長さをそろえる）
 function StepTitle({ step }: { step: SeasonCopy['steps'][number] }) {
   const i = step.breakAfter ? step.title.indexOf(step.breakAfter) : -1
-  if (i < 0) return <>{step.title}</>
+  if (i < 0) return <>{phrase(step.title)}</>
   const cut = i + step.breakAfter!.length
   return (
     <>
-      {step.title.slice(0, cut)}
-      <br className="hidden lg:block" />
-      {step.title.slice(cut)}
+      <span className="lg:block">{phrase(step.title.slice(0, cut))}</span>
+      <span className="lg:block">{phrase(step.title.slice(cut))}</span>
     </>
   )
 }
@@ -226,7 +226,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
     ]
   };
 
-  return (
+  return phrase(
     <div className="min-h-screen bg-background">
       <script
         type="application/ld+json"
@@ -254,8 +254,8 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
 
           {/* Main Copy */}
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 font-serif tracking-wide leading-snug sm:leading-tight text-balance drop-shadow-lg animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150">
-            {season.heroHeadline ?? `${season.start}でも、絶対に間に合わせる。`}<br className="hidden md:block" />
-            塾長が直接寄り添う1on1指導で掴む、
+            <span className="block">{season.heroHeadline ?? `${season.start}でも、絶対に間に合わせる。`}</span>
+            <span className="block">塾長が直接寄り添う1on1指導で掴む、</span>
             <span className="text-5xl sm:text-6xl md:text-7xl lg:text-[6.5rem] text-transparent bg-clip-text bg-gradient-to-r from-[#C5A059] to-[#D4AF37] drop-shadow-none block mt-4 leading-tight">SFC合格。</span>
           </h1>
 
@@ -296,9 +296,9 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
               <a href="#contact-form" onClick={handleSmoothScroll} className="w-full block">
                 <Button
                   size="lg"
-                  className="w-full bg-[#800000] hover:bg-[#C5A059] text-white text-lg md:text-xl font-bold py-8 h-auto shadow-[0_4px_24px_rgba(128,0,0,0.6)] hover:shadow-[0_8px_32px_rgba(197,160,89,0.5)] transition-all duration-300 hover:-translate-y-1 border border-white/20 rounded-full group"
+                  className="w-full bg-[#800000] hover:bg-[#C5A059] text-white text-base sm:text-lg md:text-xl font-bold px-4 py-8 h-auto whitespace-normal shadow-[0_4px_24px_rgba(128,0,0,0.6)] hover:shadow-[0_8px_32px_rgba(197,160,89,0.5)] transition-all duration-300 hover:-translate-y-1 border border-white/20 rounded-full group"
                 >
-                  <span className="flex items-center justify-center gap-2 font-serif flex-wrap px-2">
+                  <span className="flex items-center justify-center gap-2 font-serif">
                     {pack?.essayOnly ? '無料の個別面談を予約する' : '個別面談 ＆ お試し添削を予約する'}
                     <ArrowRight className="w-6 h-6 ml-1 group-hover:translate-x-2 transition-transform" />
                   </span>
@@ -338,7 +338,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
               <div className="flex flex-col items-center justify-center p-8 border border-[#C5A059] rounded-lg bg-[#C5A059]/10 backdrop-blur-sm shadow-lg scale-110 -my-2 relative z-20">
                 <p className="text-xs text-[#C5A059] mb-2 tracking-[0.2em] font-bold uppercase font-serif">2026年度 合格率</p>
                 <p className="text-7xl font-bold text-[#C5A059] tracking-tight" style={{ fontFamily: '"Noto Serif JP", serif', fontWeight: 700 }}>50<span className="text-3xl">%</span></p>
-                <p className="text-sm text-[#D4AF37] mt-3 font-medium drop-shadow-[0_0_8px_rgba(0,33,71,1)]">(全受験生14名中7名が合格)</p>
+                <p className="text-sm text-[#D4AF37] mt-3 font-medium text-balance drop-shadow-[0_0_8px_rgba(0,33,71,1)]">(全受験生14名中7名が合格)</p>
               </div>
               <div className="flex flex-col items-center justify-center p-6 border border-[#C5A059]/40 rounded-lg bg-white/5 backdrop-blur-sm">
                 <p className="text-xs text-white/70 mb-2 tracking-[0.2em] font-medium uppercase font-serif">6年間累計</p>
@@ -368,7 +368,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
           <div className="text-center mb-20">
             <div className="w-12 h-px bg-[#002147] mx-auto mb-8" />
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#002147] font-serif tracking-wide leading-relaxed text-balance">
-              「なんとなく書けている気」が一番危ない。<br className="hidden sm:block" />
+              「なんとなく書けている気」が一番危ない。<br />
               SFCの小論文で落ちる2つの理由
             </h2>
             <div className="w-12 h-px bg-[#002147] mx-auto mt-8" />
@@ -459,7 +459,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
   <h3 className="max-w-3xl text-[1.65rem] leading-[1.65] md:text-3xl md:leading-[1.55] lg:text-4xl lg:leading-[1.5] font-bold text-[#002147] mb-8 font-serif tracking-normal">
             <span className="block">SFCの小論文は、</span>
             <span className="block text-[#800000]">「事前に準備したアイデアや型」に<br className="hidden sm:block" />当てはめただけでは受かりません。</span>
-            <span className="mt-4 block text-[1.8rem] leading-[1.55] md:text-3xl lg:text-4xl">あなたの泥臭い本音を<br className="hidden sm:block" />ぶつけてください。</span>
+            <span className="mt-4 block text-[1.65rem] leading-[1.55] md:text-3xl lg:text-4xl">あなたの泥臭い本音を<br className="hidden sm:block" />ぶつけてください。</span>
           </h3>
               <p className="text-base md:text-lg text-[#333333] mb-6 leading-relaxed">
                 「文章が書けない」「すごい経験なんてない」。毎年のように、秋になると同じ不安を抱えた受験生がやってきます。私自身も最初からスラスラ書けたわけではありません。だからこそ、真っ白な原稿用紙を前にした時の苦しさも、壁の越え方も誰よりも知っています。
@@ -502,7 +502,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             <div className="bg-[#FAF9F6] rounded-2xl p-6 lg:p-8 border border-slate-200 shadow-sm flex flex-col justify-center relative hover:shadow-md transition-shadow h-full">
               <div className="flex items-center gap-3 lg:gap-4 mb-5 border-b border-slate-200 pb-4">
                 <div className="w-10 h-10 bg-[#002147] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0 text-sm lg:text-base">01</div>
-                <h3 className="text-lg lg:text-xl font-bold text-[#002147] leading-snug">ご自身のペースで、<br className="hidden lg:block" />いつでも気軽にLINEで提出</h3>
+                <h3 className="text-lg lg:text-xl font-bold text-[#002147] leading-snug">ご自身のペースで、<br className="hidden xl:block" />いつでも気軽にLINEで提出</h3>
               </div>
               <div className="flex-1">
                 <p className="text-[#333333] text-sm lg:text-base leading-relaxed">小論文の答案や志望理由書が書けたら、スマートフォンからLINEでいつでも提出できます。<strong className="text-[#800000]">回数に制限はありません。</strong></p>
@@ -518,7 +518,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             <div className="bg-[#FAF9F6] rounded-2xl p-6 lg:p-8 border border-slate-200 shadow-sm flex flex-col justify-center relative hover:shadow-md transition-shadow h-full">
               <div className="flex items-center gap-3 lg:gap-4 mb-5 border-b border-slate-200 pb-4">
                 <div className="w-10 h-10 bg-[#002147] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0 text-sm lg:text-base">02</div>
-                <h3 className="text-lg lg:text-xl font-bold text-[#002147] leading-snug">提出された答案は、塾長が<br className="hidden lg:block" />すぐに返却します</h3>
+                <h3 className="text-lg lg:text-xl font-bold text-[#002147] leading-snug">提出された答案は、塾長が<br className="hidden xl:block" />すぐに返却します</h3>
               </div>
               <div className="flex-1">
                 <p className="text-[#333333] text-sm lg:text-base leading-relaxed">塾長がすべての答案に目を通し、考え方の癖を見抜きます。<strong className="text-[#800000]">24時間以内にフィードバック</strong>し、論理的に書く力を伸ばします。</p>
@@ -556,7 +556,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             <div className="bg-[#FAF9F6] rounded-2xl p-6 lg:p-8 border border-slate-200 shadow-sm flex flex-col justify-center relative hover:shadow-md transition-shadow h-full">
               <div className="flex items-center gap-3 lg:gap-4 mb-5 border-b border-slate-200 pb-4">
                 <div className="w-10 h-10 bg-[#002147] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0 text-sm lg:text-base">04</div>
-                <h3 className="text-lg lg:text-xl font-bold text-[#002147] leading-snug">迷ったときはいつでも、<br className="hidden lg:block" />塾長に直接ご相談ください</h3>
+                <h3 className="text-lg lg:text-xl font-bold text-[#002147] leading-snug">迷ったときはいつでも、<br className="hidden xl:block" />塾長に直接ご相談ください</h3>
               </div>
               <div className="flex-1">
                 <p className="text-[#333333] text-sm lg:text-base leading-relaxed">課題で迷ったときは、<strong className="text-[#800000]">いつでも塾長のLINEに相談</strong>できます。不安をすぐに解消し、勉強に集中できます。</p>
@@ -572,10 +572,10 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             <div className="bg-white rounded-2xl p-6 lg:p-8 border-2 border-[#800000]/10 shadow-sm flex flex-col justify-center relative hover:shadow-md transition-shadow h-full">
               <div className="flex items-center gap-3 lg:gap-4 mb-5 border-b border-slate-100 pb-4">
                 <div className="w-10 h-10 bg-[#800000] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0 text-sm lg:text-base">03</div>
-                <h3 className="text-lg lg:text-xl font-bold text-[#800000] leading-snug">{pack?.essayOnly ? <>書き直しを重ねて、<br className="hidden lg:block" />点になる答案に仕上げます</> : <>塾長とのオンライン面談で、<br className="hidden lg:block" />総括と計画の見直しをします</>}</h3>
+                <h3 className="text-lg lg:text-xl font-bold text-[#800000] leading-snug">{pack?.essayOnly ? <>書き直しを重ねて、<br className="hidden xl:block" />点になる答案に仕上げます</> : <>塾長とのオンライン面談で、<br className="hidden xl:block" />総括と計画の見直しをします</>}</h3>
               </div>
               <div className="flex-1">
-                <p className="text-[#333333] text-sm lg:text-base leading-relaxed">{pack?.essayOnly ? <>添削で指摘された点を直して、再提出します。<strong className="text-[#800000]">本番で点になる答案に届くまで、何度でも塾長が見ます。</strong></> : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}</p>
+                <p className="text-[#333333] text-sm lg:text-base leading-relaxed">{pack?.essayOnly ? (pack?.tickets ? <>添削で指摘された点を直して、再提出します。<strong className="text-[#800000]">限られた回数で、本番で点になる答案に仕上げます。</strong></> : <>添削で指摘された点を直して、再提出します。<strong className="text-[#800000]">本番で点になる答案に届くまで、何度でも塾長が見ます。</strong></>) : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}</p>
               </div>
             </div>
 
@@ -587,7 +587,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             <div className="bg-[#FAF9F6] rounded-2xl p-6 border border-slate-200 shadow-sm relative z-10 h-full flex flex-col">
               <div className="flex items-center gap-4 mb-4 border-b border-slate-200 pb-3">
                 <div className="w-10 h-10 bg-[#002147] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0">01</div>
-                <h3 className="text-base font-bold text-[#002147] leading-snug">ご自身のペースで、<br className="hidden lg:block" />いつでも気軽にLINEで提出</h3>
+                <h3 className="text-base font-bold text-[#002147] leading-snug">ご自身のペースで、<br className="hidden xl:block" />いつでも気軽にLINEで提出</h3>
               </div>
               <div className="flex-1">
                 <p className="text-[#333333] text-sm leading-relaxed">小論文の答案や志望理由書が書けたら、スマートフォンからLINEでいつでも提出できます。<strong className="text-[#800000]">回数に制限はありません。</strong></p>
@@ -602,7 +602,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             <div className="bg-[#FAF9F6] rounded-2xl p-6 border border-slate-200 shadow-sm relative z-10 h-full flex flex-col">
               <div className="flex items-center gap-4 mb-4 border-b border-slate-200 pb-3">
                 <div className="w-10 h-10 bg-[#002147] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0">02</div>
-                <h3 className="text-base font-bold text-[#002147] leading-snug">提出された答案は、塾長が<br className="hidden lg:block" />すぐに返却します</h3>
+                <h3 className="text-base font-bold text-[#002147] leading-snug">提出された答案は、塾長が<br className="hidden xl:block" />すぐに返却します</h3>
               </div>
               <div className="flex-1">
                 <p className="text-[#333333] text-sm leading-relaxed">塾長がすべての答案に目を通し、考え方の癖を見抜きます。<strong className="text-[#800000]">24時間以内にフィードバック</strong>し、論理的に書く力を伸ばします。</p>
@@ -618,10 +618,10 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
               <div className="p-6 pb-4 flex-1">
                 <div className="flex items-center gap-4 mb-4 border-b border-slate-100 pb-3">
                   <div className="w-10 h-10 bg-[#800000] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0">03</div>
-                  <h3 className="text-base font-bold text-[#800000] leading-snug">{pack?.essayOnly ? <>書き直しを重ねて、<br className="hidden lg:block" />点になる答案に仕上げます</> : <>塾長とのオンライン面談で、<br className="hidden lg:block" />総括と計画の見直しをします</>}</h3>
+                  <h3 className="text-base font-bold text-[#800000] leading-snug">{pack?.essayOnly ? <>書き直しを重ねて、<br className="hidden xl:block" />点になる答案に仕上げます</> : <>塾長とのオンライン面談で、<br className="hidden xl:block" />総括と計画の見直しをします</>}</h3>
                 </div>
                 <p className="text-[#333333] text-sm leading-relaxed mb-2">
-                  {pack?.essayOnly ? <>添削で指摘された点を直して、再提出します。<strong className="text-[#800000]">本番で点になる答案に届くまで、何度でも塾長が見ます。</strong></> : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}
+                  {pack?.essayOnly ? (pack?.tickets ? <>添削で指摘された点を直して、再提出します。<strong className="text-[#800000]">限られた回数で、本番で点になる答案に仕上げます。</strong></> : <>添削で指摘された点を直して、再提出します。<strong className="text-[#800000]">本番で点になる答案に届くまで、何度でも塾長が見ます。</strong></>) : <>週に1回程度の面談を実施。小論文やAO対策の進捗確認だけでなく、<strong className="text-[#800000]">英語や数学など他教科の学習計画づくりも一緒にサポート</strong>します。</>}
                 </p>
               </div>
               <div className="mx-6 mb-6 aspect-video bg-white border border-slate-200 p-1 rounded-xl flex items-center justify-center">
@@ -637,7 +637,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             <div className="bg-[#FAF9F6] rounded-2xl p-6 border border-slate-200 shadow-sm relative z-10 h-full flex flex-col">
               <div className="flex items-center gap-4 mb-4 border-b border-slate-200 pb-3">
                 <div className="w-10 h-10 bg-[#002147] rounded-full flex items-center justify-center text-white font-bold font-serif flex-shrink-0">04</div>
-                <h3 className="text-base font-bold text-[#002147] leading-snug">迷ったときはいつでも、<br className="hidden lg:block" />塾長に直接ご相談ください</h3>
+                <h3 className="text-base font-bold text-[#002147] leading-snug">迷ったときはいつでも、<br className="hidden xl:block" />塾長に直接ご相談ください</h3>
               </div>
               <div className="flex-1">
                 <p className="text-[#333333] text-sm leading-relaxed">課題で迷ったときは、<strong className="text-[#800000]">いつでも塾長のLINEに相談</strong>できます。不安をすぐに解消し、勉強に集中できます。</p>
@@ -758,11 +758,11 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
               <div className="border-b border-slate-200 px-5 py-4 sm:px-7"><p className="font-serif text-xs font-bold tracking-[0.14em] text-[#666666]">WEEKLY STUDY PLAN | {season.weeklyPlanLabel}</p></div>
               <div className="bg-[#002147] px-5 py-5 text-white sm:px-7"><p className="text-xs font-bold tracking-wider text-[#C5A059]">今週の目標</p><p className="mt-2 text-sm font-bold leading-7 sm:text-base">単語帳 Ch.4〜6 / 長文読解スピード向上</p></div>
               <div className="divide-y divide-slate-200">
-                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">月</span><p className="text-sm leading-7 text-[#333333]">英単語帳 Ch.4（P.72〜91）：2時間 <span className="text-[#666666]">｜</span> 長文ドリル 第3章・例題1〜2：2時間 <span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計4時間</strong></p></div>
-                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">火</span><p className="text-sm leading-7 text-[#333333]">英単語帳 Ch.5（P.92〜111）：1時間45分 <span className="text-[#666666]">｜</span> 英文法問題集 第2章・Unit 1〜3：1時間45分 <span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計3.5時間</strong></p></div>
-                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">水</span><div className="text-sm leading-7 text-[#333333]"><p>英単語帳 Ch.6（P.112〜131）：2時間 <span className="text-[#666666]">｜</span> <span className="line-through decoration-[#800000]/70">長文演習 第4章・演習1〜2：2時間</span> <span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計4時間</strong></p><span className="mt-2 inline-block rounded-md bg-[#C5A059] px-2.5 py-1 text-[0.68rem] font-bold leading-5 text-white">※進捗に合わせて塾長が計画を再調整（木曜へ移動）</span></div></div>
-                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">木</span><p className="text-sm leading-7 text-[#333333]">英単語帳 Ch.5（P.92〜111）：1時間45分 <span className="text-[#666666]">｜</span> 英文法問題集 第2章・Unit 1〜3：1時間45分 <span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計3.5時間</strong></p></div>
-                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">金</span><p className="text-sm leading-7 text-[#333333]">英単語帳 Ch.7（P.132〜151）：1時間45分 <span className="text-[#666666]">｜</span> 長文演習 第4章・演習3〜4：1時間45分 <span className="text-[#666666]">｜</span> <strong className="font-bold text-[#800000]">塾長と授業で学習計画の振り返りと立て直し：30分</strong> <span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計4時間</strong></p></div>
+                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">月</span><p className="text-sm leading-7 text-[#333333]">英単語帳 Ch.4（P.72〜91）：2時間&nbsp;<span className="text-[#666666]">｜</span> 長文ドリル 第3章・例題1〜2：2時間&nbsp;<span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計4時間</strong></p></div>
+                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">火</span><p className="text-sm leading-7 text-[#333333]">英単語帳 Ch.5（P.92〜111）：1時間45分&nbsp;<span className="text-[#666666]">｜</span> 英文法問題集 第2章・Unit 1〜3：1時間45分&nbsp;<span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計3.5時間</strong></p></div>
+                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">水</span><div className="text-sm leading-7 text-[#333333]"><p>英単語帳 Ch.6（P.112〜131）：2時間&nbsp;<span className="text-[#666666]">｜</span> <span className="line-through decoration-[#800000]/70">長文演習 第4章・演習1〜2：2時間</span>&nbsp;<span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計4時間</strong></p><span className="mt-2 inline-block rounded-md bg-[#C5A059] px-2.5 py-1 text-[0.68rem] font-bold leading-5 text-white">※進捗に合わせて塾長が計画を再調整（木曜へ移動）</span></div></div>
+                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">木</span><p className="text-sm leading-7 text-[#333333]">英単語帳 Ch.5（P.92〜111）：1時間45分&nbsp;<span className="text-[#666666]">｜</span> 英文法問題集 第2章・Unit 1〜3：1時間45分&nbsp;<span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計3.5時間</strong></p></div>
+                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000]">金</span><p className="text-sm leading-7 text-[#333333]">英単語帳 Ch.7（P.132〜151）：1時間45分&nbsp;<span className="text-[#666666]">｜</span> 長文演習 第4章・演習3〜4：1時間45分&nbsp;<span className="text-[#666666]">｜</span> <strong className="font-bold text-[#800000]">塾長と授業で学習計画の振り返りと立て直し：30分</strong>&nbsp;<span className="text-[#666666]">｜</span> <strong className="text-[#800000]">計4時間</strong></p></div>
                 <div className="grid min-h-12 bg-gradient-to-b from-white via-white/70 to-transparent px-5 py-3 opacity-65 sm:grid-cols-[4.5rem_1fr] sm:px-7"><span className="font-serif font-bold text-[#800000] opacity-100">土〜日</span><p className="text-sm leading-7 text-[#333333]">復習・模試・演習を進捗に合わせて調整</p></div>
               </div>
               <p className="border-t border-slate-200 px-5 py-4 text-right text-xs font-medium leading-6 text-[#666666] sm:px-7">※毎日の進捗に合わせて塾長が計画を再調整します</p>
@@ -1016,9 +1016,17 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
       {/* Pricing Section */}
       <section id="pricing" className="py-24 md:py-32 px-4 bg-[#FAF9F6] border-b border-[#E5E7EB] scroll-mt-20">
         <div className="max-w-5xl mx-auto">
-          <SectionTitle subtitle={pack ? (pack.essayOnly ? `今年度（${pack.examYear}年度入試）に向けたご入塾は「${pack.name}」または「単発プラン（5回分）」での受付です。` : `今年度（${pack.examYear}年度入試）に向けたご入塾は「${pack.name}」のみの受付です。`) + `「月額サブスクリプションプラン」は来年度（${pack.nextExamYear}年度入試）に向けたプランです。金額は全て税抜の表記となっております。` : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。"}>料金プラン</SectionTitle>
+          <SectionTitle subtitle={pack ? (pack.closed ? `今年度（${pack.examYear}年度入試）に向けたお申し込みは、2月7日で締め切りました。` : pack.tickets ? `今年度（${pack.examYear}年度入試）に向けたご入塾は「${pack.name}（${pack.tickets}回分）」のみの受付です。お申し込みの締切は2月7日（日）です。` : pack.essayOnly ? `今年度（${pack.examYear}年度入試）に向けたご入塾は「${pack.name}」または「単発プラン（5回分）」での受付です。` : `今年度（${pack.examYear}年度入試）に向けたご入塾は「${pack.name}」のみの受付です。`) + `「月額サブスクリプションプラン」は来年度（${pack.nextExamYear}年度入試）に向けたプランです。金額は全て税抜の表記となっております。` : "残り期間の本気度に合わせて選べる、2つの料金プランをご用意しました。金額は全て税抜の表記となっております。"}>料金プラン</SectionTitle>
 
-          {pack && (
+          {pack?.closed && (
+            <div className="mt-16 bg-white border-2 border-[#800000] rounded-3xl shadow-xl px-6 py-10 md:px-12 text-center">
+              <p className="text-xs font-bold tracking-widest text-[#800000] mb-3">今年度（{pack.examYear}年度入試）向け</p>
+              <h4 className="text-xl md:text-2xl font-bold font-serif text-[#002147] mb-4">お申し込みの受付は終了しました</h4>
+              <p className="text-sm md:text-base text-[#333333] leading-relaxed">「{pack.name}（{pack.tickets}回分）」のお申し込みは、2月7日で締め切りました。<br className="hidden md:block" />来年度（{pack.nextExamYear}年度入試）に向けたご相談は、下の「月額サブスクリプションプラン」で受け付けています。</p>
+            </div>
+          )}
+
+          {pack && !pack.closed && (
             <div className="mt-16 bg-white border-2 border-[#800000] rounded-3xl shadow-xl overflow-hidden md:grid md:grid-cols-[1fr_1.15fr]">
               <div className="bg-[#800000] text-white px-6 py-10 md:px-10 text-center flex flex-col items-center justify-center">
                 {!pack.essayOnly && <span className="inline-block bg-white text-[#800000] text-xs font-bold px-4 py-1.5 rounded-full tracking-widest shadow-sm mb-4">
@@ -1028,12 +1036,12 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                 <p className="text-white/85 text-sm mt-2 font-bold tracking-widest">{pack.start}スタート・入試日まで</p>
                 <p className="text-white/80 text-sm mt-4 font-medium leading-relaxed">今年度のSFC一般入試（{pack.examYear}年2月）を受ける方</p>
                 <div className="mt-8">
-                  <p className="text-white/80 text-xs mb-2 font-medium tracking-widest">入試日までの総額（入塾金込み）</p>
+                  <p className="text-white/80 text-xs mb-2 font-medium tracking-widest">{pack.tickets ? `添削${pack.tickets}回分の料金（入塾金不要）` : '入試日までの総額（入塾金込み）'}</p>
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="text-5xl md:text-6xl font-bold font-serif">{yen(pack.total)}</span>
                     <span className="text-xl font-bold">円</span>
                   </div>
-                  <p className="text-white/85 text-sm mt-4 font-bold">お支払いは一括・2回払いから選べます（分割手数料なし）</p>
+                  <p className="text-white/85 text-sm mt-4 font-bold">{pack.tickets ? 'お支払いは一括です' : 'お支払いは一括・2回払いから選べます（分割手数料なし）'}</p>
                 </div>
               </div>
               <div className="p-8 md:p-10 flex flex-col">
@@ -1042,22 +1050,30 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <span className="text-sm font-bold text-[#333333]">入試日まで、追加の費用は一切かかりません</span>
                 </div>
                 <ul className="space-y-4 mb-6 flex-1 px-2">
-                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">過去問徹底添削 <span className="font-bold text-[#800000]">無制限</span></span></li>
+                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">{pack.tickets ? <>過去問・テーマの添削 <span className="font-bold text-[#800000]">{pack.tickets}回分</span>（入試日まで）</> : <>過去問徹底添削 <span className="font-bold text-[#800000]">無制限</span></>}</span></li>
                   {!pack.essayOnly && <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">塾長オンライン面談（週1回）</span></li>}
                   {!pack.essayOnly && <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">直前期の学習戦略・スケジュール管理</span></li>}
-                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">{pack.essayOnly ? '塾長直通LINE 小論文の質問し放題（入試日まで）' : '塾長直通LINE 質問し放題（入試日まで）'}</span></li>
+                  <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">{pack.tickets ? '塾長直通LINE 添削した答案についての質問（入試日まで）' : pack.essayOnly ? '塾長直通LINE 小論文の質問し放題（入試日まで）' : '塾長直通LINE 質問し放題（入試日まで）'}</span></li>
                 </ul>
-                {pack.essayOnly && <p className="mb-6 px-2 text-xs text-[#666666] leading-relaxed">※小論文の添削に絞ったプランです。週1回のオンライン面談と、英語・数学の学習計画のサポートは含みません。</p>}
+                {pack.essayOnly && <p className="mb-6 px-2 text-xs text-[#666666] leading-relaxed">{pack.tickets ? '※入試直前の仕上げに絞ったプランです。初回の面談はなく、お申し込みだけで始められます。週1回のオンライン面談と、英語・数学の学習計画のサポートは含みません。お申し込みの締切は2月7日（日）23:59です。' : '※小論文の添削に絞ったプランです。週1回のオンライン面談と、英語・数学の学習計画のサポートは含みません。'}</p>}
+                {pack.tickets ? (
+                  <Link href="/apply" className="mt-auto">
+                    <Button className="w-full rounded-full bg-[#800000] hover:bg-[#C5A059] text-white h-16 text-base font-bold transition-colors shadow-md whitespace-normal leading-snug">
+                      {pack.name}に申し込む
+                    </Button>
+                  </Link>
+                ) : (
                 <a href="#contact-form" onClick={handleSmoothScroll} className="mt-auto">
                   <Button className="w-full rounded-full bg-[#800000] hover:bg-[#C5A059] text-white h-16 text-base font-bold transition-colors shadow-md whitespace-normal leading-snug">
                     {pack?.essayOnly ? '無料の個別面談を予約する' : '無料で「個別面談 ＆ お試し添削」を体験する'}
                   </Button>
                 </a>
+                )}
               </div>
             </div>
           )}
 
-          <div className={`grid md:grid-cols-2 gap-8 lg:gap-12 items-stretch ${pack ? 'mt-10' : 'mt-16'}`}>
+          <div className={`grid gap-8 lg:gap-12 items-stretch ${pack?.tickets ? 'max-w-xl mx-auto' : 'md:grid-cols-2'} ${pack ? 'mt-10' : 'mt-16'}`}>
             
             {/* Plan 1 */}
             <div className="flex flex-col bg-white border border-[#800000]/30 rounded-3xl shadow-xl overflow-hidden relative h-full">
@@ -1081,7 +1097,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <p className="text-[#666666] text-sm mb-3 font-medium tracking-widest">月額料金</p>
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="text-5xl md:text-6xl font-bold text-[#800000] font-serif">{yen(monthlyFee)}</span>
-                    <span className="text-xl font-bold text-[#800000]">円 / 月</span>
+                    <span className="text-xl font-bold text-[#800000] whitespace-nowrap">円 / 月</span>
                   </div>
                   <p data-nosnippet className="text-sm text-[#800000] mt-3 font-bold">別途 初回入塾金 {yen(ENROLLMENT_FEE)}円</p>
                 </div>
@@ -1123,6 +1139,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
             </div>
 
             {/* Plan 2 */}
+            {!pack?.tickets && (
             <div className="flex flex-col bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden relative h-full">
               <div className="bg-slate-100 text-[#002147] px-6 py-8 text-center flex flex-col items-center justify-center min-h-[180px]">
                 <h4 className="text-xl md:text-2xl font-bold tracking-wide font-serif leading-snug">単発プラン（5回分）</h4>
@@ -1169,6 +1186,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                 </div>
               </div>
             </div>
+            )}
 
           </div>
         </div>
@@ -1326,7 +1344,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <div className="mb-10 p-6 md:p-8 bg-[#FAF9F6] border border-[#C5A059]/40 rounded-xl">
                     <h4 className="font-bold text-[#800000] mb-3 font-serif">📝 {pack?.essayOnly ? '面談の流れ' : '面談およびお試し添削の流れ'}</h4>
                     <p className="text-sm text-[#333333] leading-relaxed font-medium">
-                      {pack?.essayOnly ? <>面談で現状と志望をお伺いし、入試までに直すべき点と、合うプランをご提案します。無理な勧誘は一切しません。<span className="block mt-2 text-xs text-[#666666]">※来年度（{pack.nextExamYear}年度入試）に向けて「月額サブスクリプションプラン」をご検討の方は、面談のあとに<strong>「要約＋意見」のミニ小論文の無料添削</strong>（3回の提出、または1週間のどちらか早いほうまで）をご体験いただけます。今年度の入試を受ける方は対象外です。</span></> : <>面談で現状をヒアリング後、<strong>「要約＋意見」のミニ小論文の無料添削</strong>を行います（3回の提出、または1週間のどちらか早いほうまで）。無理な勧誘は一切しません。まずはプロとの壁打ちとしてご利用ください。</>}
+                      {pack?.essayOnly ? <>面談で現状と志望をお伺いし、入試までに直すべき点と、合うプランをご提案します。無理な勧誘は一切しません。<span className="block mt-2 text-xs text-[#666666]">※来年度（{pack.nextExamYear}年度入試）に向けて「月額サブスクリプションプラン」をご検討の方は、面談のあとに<strong>「要約＋意見」のミニ小論文の無料添削</strong>（3回の提出、または1週間のどちらか早いほうまで）をご体験いただけます。今年度の入試を受ける方は対象外です。</span>{pack?.tickets && !pack.closed && <span className="block mt-2 text-xs text-[#800000] font-bold">※今年度の入試を受ける方は、面談なしの「{pack.name}（{pack.tickets}回分）」を<Link href="/apply" className="underline">申込ページ</Link>からお申し込みください（2月7日まで）。</span>}</> : <>面談で現状をヒアリング後、<strong>「要約＋意見」のミニ小論文の無料添削</strong>を行います（3回の提出、または1週間のどちらか早いほうまで）。無理な勧誘は一切しません。まずはプロとの壁打ちとしてご利用ください。</>}
                     </p>
                   </div>
 
@@ -1428,8 +1446,8 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                         required
                       >
                         <option value="">プランを選択してください</option>
-{pack && <option value="pack">{pack.name}（{pack.start}スタート）</option>}
-  <option value="ticket">単発プラン（5回分）</option>
+{pack && !pack.tickets && <option value="pack">{`${pack.name}（${pack.start}スタート）`}</option>}
+{!pack?.tickets && <option value="ticket">単発プラン（5回分）</option>}
 <option value="monthly">{pack ? `月額サブスクリプションプラン（来年度・${pack.nextExamYear}年度入試向け）` : '月額サブスクリプションプラン'}</option>
                         <option value="undecided">まだ決めていない（面談後に相談したい）</option>
                       </select>
@@ -1455,9 +1473,9 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                     <Button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full rounded-full bg-[#800000] hover:bg-[#C5A059] text-white min-h-[72px] h-auto px-4 text-lg md:text-xl font-bold transition-all duration-300 group shadow-md hover:shadow-lg hover:-translate-y-1"
+                      className="w-full rounded-full bg-[#800000] hover:bg-[#C5A059] text-white min-h-[72px] h-auto px-4 text-base sm:text-lg md:text-xl font-bold whitespace-normal transition-all duration-300 group shadow-md hover:shadow-lg hover:-translate-y-1"
                     >
-                      <span className="flex items-center justify-center gap-3 font-serif tracking-widest flex-wrap">
+                      <span className="flex items-center justify-center gap-1 sm:gap-3 font-serif tracking-wide sm:tracking-widest">
                         {isLoading ? '送信中...' : '無料の個別面談に申し込む'}
                         {!isLoading && <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />}
                       </span>

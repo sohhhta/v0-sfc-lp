@@ -1,9 +1,10 @@
 'use client'
 
 import Link from 'next/link'
+import { phrase } from '@/lib/phrase'
 
 export function Footer() {
-  return (
+  return phrase(
     <footer className="bg-primary text-white py-12 md:py-16 px-4 font-sans mt-auto">
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-wrap justify-center gap-6 md:gap-8 mb-8">
@@ -11,6 +12,7 @@ export function Footer() {
                   <Link href="/results" className="text-white/80 hover:text-white transition-colors text-sm">合格実績</Link>
           <Link href="/guide/essay" className="text-white/80 hover:text-white transition-colors text-sm">小論文ガイド</Link>
           <Link href="/ao-guide" className="text-white/80 hover:text-white transition-colors text-sm">AO入試ガイド</Link>
+          <Link href="/legal/tokushoho" className="text-white/80 hover:text-white transition-colors text-sm">特定商取引法に基づく表記</Link>
         </div>
 
         <div className="text-center border-t border-white/10 pt-10">

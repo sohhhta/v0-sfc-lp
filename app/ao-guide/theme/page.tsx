@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { ArticleHeader, ArticleContainer, AuthorBox, ArticleNavigation } from "@/components/article-ui";
 import { TableOfContents } from "@/components/table-of-contents";
 import { MessageSquare, Target, Lightbulb, CheckCircle2 } from "lucide-react";
+import { phrase } from "@/lib/phrase";
 
 const articleTitle = "慶應SFCの志望理由書に「立派な社会問題」は不要。自分だけの研究テーマを見つける3ステップと思考の罠";
 const articleDescription = "SDGsや貧困問題など、立派すぎるテーマを設定して失敗するSFC受験生は後を絶ちません。本当に評価される「自分だけの研究テーマ」を掘り起こすための具体的なステップを解説します。";
@@ -37,13 +38,13 @@ const tocItems = [
 ];
 
 export default function ThemePage() {
-  return (
+  return phrase(
     <main className="pt-32 md:pt-40 pb-20 bg-white min-h-screen">
       <ArticleContainer>
         <ArticleHeader
           theme="ao"
           category="SFC AO入試 対策ガイド"
-          title={<>慶應SFCの志望理由書に「立派な社会問題」は不要。<br className="hidden md:block" />自分だけの研究テーマを見つける3ステップと思考の罠</>}
+          title={<><span className="md:block">慶應SFCの志望理由書に「立派な社会問題」は不要。</span><span className="md:block">自分だけの研究テーマを見つける3ステップと思考の罠</span></>}
           readTime={7}
         />
 

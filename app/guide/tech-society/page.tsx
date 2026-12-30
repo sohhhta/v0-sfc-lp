@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { ArticleHeader, ArticleContainer, AuthorBox, EssayCTA, ArticleNavigation } from "@/components/article-ui";
 import { TableOfContents } from "@/components/table-of-contents";
 import { MessageSquare, Target, Lightbulb, CheckCircle2 } from "lucide-react";
+import { phrase } from "@/lib/phrase";
 
 const articleTitle = "【頻出テーマ編】SFC小論文で狙われる「テクノロジーと社会問題」の攻略法";
 const articleDescription = "AIやデータサイエンスなどのテクノロジーを用いて、現代の社会課題をどう解決するか。SFC小論文で最も頻出するテーマに対し、教授陣が高く評価する「SFC的アプローチ」の型を解説します。";
@@ -37,12 +38,12 @@ const tocItems = [
 ];
 
 export default function TechSocietyPage() {
-  return (
+  return phrase(
     <main className="pt-32 md:pt-40 pb-20 bg-white min-h-screen">
       <ArticleContainer>
         <ArticleHeader
           category="SFC小論文 対策ガイド"
-          title={<>【頻出テーマ編】SFC小論文で狙われる<br className="hidden md:block" />「テクノロジーと社会問題」の攻略法</>}
+          title={<><span className="md:block">【頻出テーマ編】SFC小論文で狙われる</span><span className="md:block">「テクノロジーと社会問題」の攻略法</span></>}
           readTime={6}
         />
 

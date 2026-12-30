@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { remainingSeats } from '@/lib/site-config'
 import { useEssayOnlyPlan } from '@/lib/plan-season'
+import { phrase } from '@/lib/phrase'
 
 export function FloatingCTA() {
   const essayOnly = useEssayOnlyPlan()
@@ -54,7 +55,7 @@ export function FloatingCTA() {
     }
   }
 
-  return (
+  return phrase(
     <>
       {/* =========================================================================
           1. SP版（モバイル端末用）：画面最下部にピタッと吸い付く横長100%のUI

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { useEssayOnlyPlan } from '@/lib/plan-season'
+import { phrase } from '@/lib/phrase'
 
 export function Header() {
   const essayOnly = useEssayOnlyPlan()
@@ -31,7 +32,7 @@ export function Header() {
     },
   ]
 
-  return (
+  return phrase(
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-border font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         {/* Logo */}
@@ -59,7 +60,7 @@ export function Header() {
                   <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
                 </Link>
                 {/* Dropdown */}
-                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-56 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-72 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
                   <div className="bg-white rounded-xl border border-border shadow-xl overflow-hidden py-2">
                     {link.children.map((child) => (
                       <Link

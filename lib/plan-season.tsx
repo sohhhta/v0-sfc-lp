@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react'
+import { phrase } from './phrase'
 import { getPack } from './pricing'
 
 /**
@@ -18,5 +19,5 @@ export function useEssayOnlyPlan(): boolean {
 
 /** 12月までは dec、1月以降（直前添削プラン）は jan を出す */
 export function ByPlan({ dec, jan }: { dec: ReactNode; jan: ReactNode }) {
-  return <>{useEssayOnlyPlan() ? jan : dec}</>
+  return <>{phrase(useEssayOnlyPlan() ? jan : dec)}</>
 }

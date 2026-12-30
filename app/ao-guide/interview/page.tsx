@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { ArticleHeader, ArticleContainer, AuthorBox, ArticleNavigation } from "@/components/article-ui";
 import { TableOfContents } from "@/components/table-of-contents";
 import { MessageSquare, Target, Lightbulb, CheckCircle2 } from "lucide-react";
+import { phrase } from "@/lib/phrase";
 
 const articleTitle = "【面接対策編】面接官の「圧迫」を「対話」に変える、主導権の握り方";
 const articleDescription = "SFCのAO面接は「圧迫面接」と言われがちですが、実は違います。想定問答の暗記を捨て、教授と対等に議論し、面接の主導権を握るためのマインドセットと準備方法を解説します。";
@@ -37,13 +38,13 @@ const tocItems = [
 ];
 
 export default function InterviewPage() {
-  return (
+  return phrase(
     <main className="pt-32 md:pt-40 pb-20 bg-white min-h-screen">
       <ArticleContainer>
         <ArticleHeader
           theme="ao"
           category="SFC AO入試 対策ガイド"
-          title={<>【面接対策編】面接官の「圧迫」を「対話」に変える、<br className="hidden md:block" />主導権の握り方</>}
+          title={<><span className="md:block">【面接対策編】面接官の「圧迫」を「対話」に変える、</span><span className="md:block">主導権の握り方</span></>}
           readTime={6}
         />
 

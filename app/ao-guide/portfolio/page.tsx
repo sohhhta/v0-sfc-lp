@@ -4,6 +4,7 @@ import { TableOfContents } from "@/components/table-of-contents";
 import { Button } from "@/components/ui/button";
 import { FileText, Lightbulb, MessageSquare, Target, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import { phrase } from "@/lib/phrase";
 
 const articleTitle = "【任意提出資料編】「活動実績ゼロ」からでも勝負できるポートフォリオの作り方";
 const articleDescription = "「アプリ開発や起業の経験がないとSFCは受からない」という誤解を解き、活動実績ゼロからでも教授の心を動かす「思考プロセスの視覚化」によるポートフォリオ作成術を解説します。";
@@ -38,13 +39,13 @@ const tocItems = [
 ];
 
 export default function PortfolioPage() {
-  return (
+  return phrase(
     <main className="pt-32 md:pt-40 pb-20 bg-white min-h-screen">
       <ArticleContainer>
         <ArticleHeader
           theme="ao"
           category="SFC AO入試 対策ガイド"
-          title={<>【任意提出資料編】「活動実績ゼロ」からでも<br className="hidden md:block" />勝負できるポートフォリオの作り方</>}
+          title={<><span className="md:block">【任意提出資料編】「活動実績ゼロ」からでも</span><span className="md:block">勝負できるポートフォリオの作り方</span></>}
           readTime={6}
         />
 

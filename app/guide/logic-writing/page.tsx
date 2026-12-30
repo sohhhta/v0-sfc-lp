@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { ArticleHeader, ArticleContainer, AuthorBox, EssayCTA, ArticleNavigation } from "@/components/article-ui";
 import { TableOfContents } from "@/components/table-of-contents";
 import { MessageSquare, Target, Lightbulb, CheckCircle2 } from "lucide-react";
+import { phrase } from "@/lib/phrase";
 
 const articleTitle = "【SFC小論文 実践編】合格点に届かない理由とロジカルライティング";
 const articleDescription = "多くの受験生が陥る『設問の置き去り』を解決する。設問の正確な把握、論理的な構成、体系的な解答からなるロジカルライティングの手順を解説。";
@@ -37,12 +38,12 @@ const tocItems = [
 ];
 
 export default function LogicWritingPage() {
-  return (
+  return phrase(
     <main className="pt-32 md:pt-40 pb-20 bg-white min-h-screen">
       <ArticleContainer>
         <ArticleHeader
           category="SFC小論文 対策ガイド"
-          title={<>【実践編】合格点に届かない理由と<br className="hidden md:block" />ロジカルライティング</>}
+          title={<><span className="md:block">【実践編】合格点に届かない理由と</span><span className="md:block">ロジカルライティング</span></>}
           readTime={7}
         />
 

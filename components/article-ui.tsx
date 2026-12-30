@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { LayoutGrid, Clock } from "lucide-react";
 import { ByPlan } from '@/lib/plan-season'
+import { phrase } from "@/lib/phrase";
 
 // 記事全体のレイアウト幅を一元管理するコンテナ
 export function ArticleContainer({ children }: { children: React.ReactNode }) {
@@ -29,7 +30,7 @@ export const ArticleH2 = ({
 }) => (
   <h2
     id={id}
-    className="scroll-mt-24 text-[1.35rem] sm:text-2xl md:text-3xl font-bold text-[#002147] leading-[1.45] sm:leading-snug mt-14 sm:mt-16 mb-6 sm:mb-8 pl-4 border-l-4 border-[#002147] relative after:content-[''] after:absolute after:-bottom-3 after:left-0 after:w-16 after:h-[3px] after:bg-[#C5A059] text-pretty"
+    className="scroll-mt-24 text-[1.35rem] sm:text-2xl md:text-3xl font-bold text-[#002147] leading-[1.45] sm:leading-snug mt-14 sm:mt-16 mb-6 sm:mb-8 pl-4 border-l-4 border-[#002147] relative after:content-[''] after:absolute after:-bottom-3 after:left-0 after:w-16 after:h-[3px] after:bg-[#C5A059]"
   >
     {children}
   </h2>
@@ -58,7 +59,7 @@ export const TableOfContents = ({
             <span className="shrink-0 text-[#C5A059] font-bold text-sm mt-0.5">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="text-sm md:text-base">{item.label}</span>
+            <span className="text-sm md:text-base">{phrase(item.label)}</span>
           </a>
         </li>
       ))}
@@ -67,7 +68,7 @@ export const TableOfContents = ({
 );
 
 // 記事末尾の著者紹介ボックス
-export const AuthorBox = () => (
+export const AuthorBox = () => phrase(
   <section className="flex flex-col sm:flex-row gap-5 items-center sm:items-start bg-slate-50 border border-slate-200 rounded-xl p-6 md:p-8 mt-16">
     <Image
       src="/og-image.png"
@@ -109,7 +110,7 @@ export function ArticleNavigation({
           <Link href={prev.href} className="group flex flex-col text-left">
             <span className="text-xs font-bold text-[#C5A059] mb-1">前の記事</span>
             <span className="text-[#002147] font-bold group-hover:text-[#800000] transition-colors line-clamp-2">
-              {prev.title}
+              {phrase(prev.title)}
             </span>
           </Link>
         )}
@@ -131,7 +132,7 @@ export function ArticleNavigation({
           <Link href={next.href} className="group flex flex-col items-end text-right">
             <span className="text-xs font-bold text-[#C5A059] mb-1">次の記事</span>
             <span className="text-[#002147] font-bold group-hover:text-[#800000] transition-colors line-clamp-2">
-              {next.title}
+              {phrase(next.title)}
             </span>
           </Link>
         )}
@@ -165,10 +166,10 @@ export function ArticleHeader({
 }) {
   const isAo = theme === "ao";
 
-  return (
+  return phrase(
     <header
       className={`mb-12 text-center ${
-        isAo ? "-mx-6 px-6 pt-16 pb-20 bg-[#002147] text-white" : ""
+        isAo ? "-mx-4 px-4 sm:-mx-6 sm:px-6 pt-16 pb-20 bg-[#002147] text-white" : ""
       }`}
     >
       <div
@@ -210,7 +211,7 @@ export function ArticleHeader({
 }
 
 // 小論文の記事の末尾CTA（無料体験と料金への導線）
-export const EssayCTA = () => (
+export const EssayCTA = () => phrase(
   <section className="bg-[#002147] text-white rounded-2xl p-8 md:p-10 mt-16 text-center">
     <p className="text-xs font-bold tracking-widest text-[#C5A059] mb-3">慶應SFC専門塾 佐藤塾の小論文対策</p>
     <h2 className="text-xl md:text-2xl font-bold font-serif mb-4 text-white leading-snug">
@@ -238,7 +239,7 @@ export const EssayCTA = () => (
 );
 
 // 記事末尾のCTA（無料相談への導線）
-export const ArticleCTA = () => (
+export const ArticleCTA = () => phrase(
   <section className="bg-[#002147] text-white rounded-2xl p-8 md:p-10 mt-12 text-center">
     <p className="text-base md:text-lg leading-relaxed mb-6">
       SFCのAO入試は、決して「過去の経歴を競う場」ではありません。<br />

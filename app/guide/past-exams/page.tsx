@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { ArticleHeader, ArticleContainer, AuthorBox, EssayCTA, ArticleNavigation } from "@/components/article-ui";
 import { TableOfContents } from "@/components/table-of-contents";
 import { MessageSquare, Target, Lightbulb, CheckCircle2 } from "lucide-react";
+import { phrase } from "@/lib/phrase";
 
 const articleTitle = "【過去問演習編】白紙から合格答案を組み立てる思考プロセスの可視化";
 const articleDescription = "SFC小論文の過去問演習において、膨大な資料をどう読み解き、どう論理を構築するのか。設問の把握からアウトライン作成、当事者意識の示し方まで、具体的なプロセスを解説します。";
@@ -37,12 +38,12 @@ const tocItems = [
 ];
 
 export default function PastExamsPage() {
-  return (
+  return phrase(
     <main className="pt-32 md:pt-40 pb-20 bg-white min-h-screen">
       <ArticleContainer>
         <ArticleHeader
           category="SFC小論文 対策ガイド"
-          title={<>【過去問演習編】白紙から合格答案を組み立てる<br className="hidden md:block" />思考プロセスの可視化</>}
+          title={<><span className="md:block">【過去問演習編】白紙から合格答案を組み立てる</span><span className="md:block">思考プロセスの可視化</span></>}
           readTime={7}
         />
 
