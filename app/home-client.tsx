@@ -185,7 +185,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
         "name": "佐藤塾",
         "alternateName": ["慶應SFC専門塾 佐藤塾", "佐藤塾（慶應SFC専門のオンライン塾）"],
         "url": "https://www.sfc-satojuku.com",
-        "description": `慶應SFC（総合政策・環境情報）の合格を目指す、教室を持たない完全オンラインの専門塾「佐藤塾」。AIやマニュアルに頼らない「一文単位の厳密な論理指導」と「最大毎日の赤ペン添削」で小論文を極めると同時に、英語や数学など他科目の学習計画も完全サポート。実績ゼロからの逆転合格へ、塾長が1on1で伴走します。${pack?.essayOnly ? "まずは無料の個別面談へ。" : "まずは無料の個別面談と、最大3回・1週間のお試し添削へ。"}`,
+        "description": `慶應SFC（総合政策・環境情報）の合格を目指す、教室を持たない完全オンラインの専門塾「佐藤塾」。AIやマニュアルに頼らない「一文単位の厳密な論理指導」と「最大毎日の赤ペン添削」で小論文を極めると同時に、英語や数学など他科目の学習計画も完全サポート。実績ゼロからの逆転合格へ、塾長が1on1で伴走します。${pack?.tickets ? "まずは無料の個別面談へ。" : "まずは無料の個別面談と、最大3回・1週間のお試し添削へ。"}`,
         "areaServed": { "@type": "Country", "name": "日本" },
         "logo": {
           "@type": "ImageObject",
@@ -299,7 +299,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   className="w-full bg-[#800000] hover:bg-[#C5A059] text-white text-base sm:text-lg md:text-xl font-bold px-4 py-8 h-auto whitespace-normal shadow-[0_4px_24px_rgba(128,0,0,0.6)] hover:shadow-[0_8px_32px_rgba(197,160,89,0.5)] transition-all duration-300 hover:-translate-y-1 border border-white/20 rounded-full group"
                 >
                   <span className="flex items-center justify-center gap-2 font-serif">
-                    {pack?.essayOnly ? '無料の個別面談を予約する' : '個別面談 ＆ お試し添削を予約する'}
+                    {pack?.tickets ? '無料の個別面談を予約する' : '個別面談 ＆ お試し添削を予約する'}
                     <ArrowRight className="w-6 h-6 ml-1 group-hover:translate-x-2 transition-transform" />
                   </span>
                 </Button>
@@ -784,7 +784,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
           <a href="#contact-form" onClick={handleSmoothScroll} className="inline-block w-full sm:w-auto">
             <Button className="w-full sm:w-auto min-w-[320px] rounded-full bg-[#800000] hover:bg-[#C5A059] text-white font-bold px-8 py-5 h-auto text-base md:text-lg transition-colors duration-300 shadow-md group">
               <span className="flex items-center justify-center gap-2 font-serif text-center flex-wrap">
-                {pack?.essayOnly ? <>無料の個別面談に申し込む</> : <>無料の個別面談 ＆<br className="sm:hidden" />お試し添削に申し込む</>}
+                {pack?.tickets ? <>無料の個別面談に申し込む</> : <>無料の個別面談 ＆<br className="sm:hidden" />お試し添削に申し込む</>}
                 <ArrowRight className="w-5 h-5 ml-1 group-hover:translate-x-1 transition-transform" />
               </span>
             </Button>
@@ -1056,6 +1056,8 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   <li className="flex items-center gap-4"><div className="w-1.5 h-1.5 rounded-full bg-[#800000] shrink-0" /><span className="text-base text-[#333333] font-medium">{pack.tickets ? '塾長直通LINE 添削した答案についての質問（入試日まで）' : pack.essayOnly ? '塾長直通LINE 小論文の質問し放題（入試日まで）' : '塾長直通LINE 質問し放題（入試日まで）'}</span></li>
                 </ul>
                 {pack.essayOnly && <p className="mb-6 px-2 text-xs text-[#666666] leading-relaxed">{pack.tickets ? '※入試直前の仕上げに絞ったプランです。初回の面談はなく、お申し込みだけで始められます。週1回のオンライン面談と、英語・数学の学習計画のサポートは含みません。お申し込みの締切は2月7日（日）23:59です。' : '※小論文の添削に絞ったプランです。週1回のオンライン面談と、英語・数学の学習計画のサポートは含みません。'}</p>}
+                {!pack.essayOnly && <p className="mb-6 px-2 text-xs text-[#666666] leading-relaxed">※12月中にお申し込みの方が対象です。1月1日からは、1月以降に始める方向けの直前期のプランの受付に切り替わります。</p>}
+                {pack.essayOnly && !pack.tickets && <p className="mb-6 px-2 text-xs text-[#800000] font-bold leading-relaxed">※無料体験あり：面談のあと、「日本の論点」の記事をもとに答案を書いていただき、書き直しを含めて3回添削します。</p>}
                 {pack.tickets ? (
                   <Link href="/apply" className="mt-auto">
                     <Button className="w-full rounded-full bg-[#800000] hover:bg-[#C5A059] text-white h-16 text-base font-bold transition-colors shadow-md whitespace-normal leading-snug">
@@ -1065,7 +1067,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                 ) : (
                 <a href="#contact-form" onClick={handleSmoothScroll} className="mt-auto">
                   <Button className="w-full rounded-full bg-[#800000] hover:bg-[#C5A059] text-white h-16 text-base font-bold transition-colors shadow-md whitespace-normal leading-snug">
-                    {pack?.essayOnly ? '無料の個別面談を予約する' : '無料で「個別面談 ＆ お試し添削」を体験する'}
+                    {pack?.tickets ? '無料の個別面談を予約する' : '無料で「個別面談 ＆ お試し添削」を体験する'}
                   </Button>
                 </a>
                 )}
@@ -1125,7 +1127,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                     <span className="text-base text-[#333333] font-medium">塾長直通LINE 質問し放題（解約まで）</span>
                   </li>
                 </ul>
-                {pack?.essayOnly && <p className="-mt-4 mb-8 px-2 text-xs text-[#666666] leading-relaxed">※来年度（{pack.nextExamYear}年度入試）に向けてご検討の方は、面談のあとに1週間の無料体験（3回の提出まで）をご利用いただけます。今年度の入試を受ける方は対象外です。</p>}
+                {pack?.essayOnly && <p className="-mt-4 mb-8 px-2 text-xs text-[#666666] leading-relaxed">※来年度（{pack.nextExamYear}年度入試）に向けてご検討の方は、面談のあとに1週間の無料体験（3回の提出まで）をご利用いただけます。{pack.tickets ? '今年度の入試を受ける方は対象外です。' : ''}</p>}
 
                 <div className="flex flex-col gap-5 mt-auto">
                   <a href="#contact-form" onClick={handleSmoothScroll}>
@@ -1175,6 +1177,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                     <span className="text-base text-[#333333] font-medium">LINEでの質疑応答（該答案件について）</span>
                   </li>
                 </ul>
+                {pack?.essayOnly && !pack.tickets && <p className="-mt-8 mb-8 px-2 text-xs text-[#666666] leading-relaxed">※単発プランには無料体験はありません。</p>}
 
                 <div className="flex flex-col gap-5 mt-auto">
                   <a href="#contact-form" onClick={handleSmoothScroll}>
@@ -1275,7 +1278,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
           </div>
 
           <SectionTitle>
-            {pack?.essayOnly ? <>無料の個別面談に申し込む</> : <>無料の個別面談 ＆<br className="md:hidden"/> 「お試し添削」に申し込む</>}
+            {pack?.tickets ? <>無料の個別面談に申し込む</> : <>無料の個別面談 ＆<br className="md:hidden"/> 「お試し添削」に申し込む</>}
           </SectionTitle>
 
           <div className="mt-10 max-w-xl mx-auto bg-white border border-[#C5A059]/40 rounded-2xl px-5 py-5 text-center shadow-sm">
@@ -1325,7 +1328,7 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                     <ol className="space-y-3 text-sm md:text-base text-[#333333] leading-relaxed">
                       <li><span className="font-bold text-[#800000] mr-2">1.</span>上のボタンから面談の日時をお選びください（合う日がない場合はメールでご相談ください）</li>
                       <li><span className="font-bold text-[#800000] mr-2">2.</span>オンラインで無料の個別面談（現状と志望をお伺いし、学習プランをご提案します）</li>
-                      <li><span className="font-bold text-[#800000] mr-2">3.</span>{pack?.essayOnly ? '（来年度に向けて月額プランをご検討の方のみ）' : ''}「お試し添削」（3回の提出、または1週間のどちらか早いほうまで）で指導内容をご体験いただきます</li>
+                      <li><span className="font-bold text-[#800000] mr-2">3.</span>{pack?.tickets ? '（来年度に向けて月額プランをご検討の方のみ）' : pack?.essayOnly ? '（直前添削プラン・月額プランをご検討の方。単発プランは対象外）' : ''}「お試し添削」（3回の提出、または1週間のどちらか早いほうまで）で指導内容をご体験いただきます</li>
                       <li><span className="font-bold text-[#800000] mr-2">4.</span>ご納得いただけた場合のみ、ご入塾となります</li>
                     </ol>
                   </div>
@@ -1342,9 +1345,9 @@ export default function HomeClient({ season, pack, monthlyFee }: { season: Seaso
                   )}
 
                   <div className="mb-10 p-6 md:p-8 bg-[#FAF9F6] border border-[#C5A059]/40 rounded-xl">
-                    <h4 className="font-bold text-[#800000] mb-3 font-serif">📝 {pack?.essayOnly ? '面談の流れ' : '面談およびお試し添削の流れ'}</h4>
+                    <h4 className="font-bold text-[#800000] mb-3 font-serif">📝 {pack?.tickets ? '面談の流れ' : '面談およびお試し添削の流れ'}</h4>
                     <p className="text-sm text-[#333333] leading-relaxed font-medium">
-                      {pack?.essayOnly ? <>面談で現状と志望をお伺いし、入試までに直すべき点と、合うプランをご提案します。無理な勧誘は一切しません。<span className="block mt-2 text-xs text-[#666666]">※来年度（{pack.nextExamYear}年度入試）に向けて「月額サブスクリプションプラン」をご検討の方は、面談のあとに<strong>「要約＋意見」のミニ小論文の無料添削</strong>（3回の提出、または1週間のどちらか早いほうまで）をご体験いただけます。今年度の入試を受ける方は対象外です。</span>{pack?.tickets && !pack.closed && <span className="block mt-2 text-xs text-[#800000] font-bold">※今年度の入試を受ける方は、面談なしの「{pack.name}（{pack.tickets}回分）」を<Link href="/apply" className="underline">申込ページ</Link>からお申し込みください（2月7日まで）。</span>}</> : <>面談で現状をヒアリング後、<strong>「要約＋意見」のミニ小論文の無料添削</strong>を行います（3回の提出、または1週間のどちらか早いほうまで）。無理な勧誘は一切しません。まずはプロとの壁打ちとしてご利用ください。</>}
+                      {pack?.essayOnly && !pack.tickets ? <>面談で現状と志望をお伺いし、入試までに直すべき点と、合うプランをご提案します。「直前添削プラン」をご検討の方は、面談のあとに無料体験として、<strong>「日本の論点」の記事をもとに答案を書いていただき、書き直しを含めて3回</strong>添削します。「単発プラン（5回分）」には無料体験はありません。来年度（{pack.nextExamYear}年度入試）に向けて「月額サブスクリプションプラン」をご検討の方は、1週間の無料体験（3回の提出まで）をご利用いただけます。無理な勧誘は一切しません。</> : pack?.essayOnly ? <>面談で現状と志望をお伺いし、入試までに直すべき点と、合うプランをご提案します。無理な勧誘は一切しません。<span className="block mt-2 text-xs text-[#666666]">※来年度（{pack.nextExamYear}年度入試）に向けて「月額サブスクリプションプラン」をご検討の方は、面談のあとに<strong>「要約＋意見」のミニ小論文の無料添削</strong>（3回の提出、または1週間のどちらか早いほうまで）をご体験いただけます。今年度の入試を受ける方は対象外です。</span>{pack?.tickets && !pack.closed && <span className="block mt-2 text-xs text-[#800000] font-bold">※今年度の入試を受ける方は、面談なしの「{pack.name}（{pack.tickets}回分）」を<Link href="/apply" className="underline">申込ページ</Link>からお申し込みください（2月7日まで）。</span>}</> : <>面談で現状をヒアリング後、<strong>「要約＋意見」のミニ小論文の無料添削</strong>を行います（3回の提出、または1週間のどちらか早いほうまで）。無理な勧誘は一切しません。まずはプロとの壁打ちとしてご利用ください。</>}
                     </p>
                   </div>
 
