@@ -4,11 +4,13 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Menu, X, ChevronDown } from 'lucide-react'
-import { useEssayOnlyPlan } from '@/lib/plan-season'
+import { useEssayOnlyPlan, useNoTrialThisYear } from '@/lib/plan-season'
 import { phrase } from '@/lib/phrase'
 
 export function Header() {
   const essayOnly = useEssayOnlyPlan()
+  // 12/30：1月は直前添削プランに無料体験があるので、ボタンは12月と同じ。2月（最後の仕上げプラン）だけ面談のみの文言
+  const noTrial = useNoTrialThisYear()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const navLinks = [
@@ -90,7 +92,7 @@ export function Header() {
         <div className="flex items-center gap-4">
           <Link href="/#contact-form" className="hidden md:block">
             <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white font-medium">
-              {essayOnly ? '無料の個別面談を予約する' : '個別面談 ＆ お試し添削を予約する'}
+              {noTrial ? '無料の個別面談を予約する' : '個別面談 ＆ お試し添削を予約する'}
             </Button>
           </Link>
 

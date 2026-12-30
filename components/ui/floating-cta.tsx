@@ -3,11 +3,13 @@
 import React, { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { remainingSeats } from '@/lib/site-config'
-import { useEssayOnlyPlan } from '@/lib/plan-season'
+import { useEssayOnlyPlan, useNoTrialThisYear } from '@/lib/plan-season'
 import { phrase } from '@/lib/phrase'
 
 export function FloatingCTA() {
   const essayOnly = useEssayOnlyPlan()
+  // 12/30：1月は直前添削プランに無料体験があるので、ボタンは12月と同じ。2月（最後の仕上げプラン）だけ面談のみの文言
+  const noTrial = useNoTrialThisYear()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -69,7 +71,7 @@ export function FloatingCTA() {
           onClick={handleScrollToForm}
           className="w-full h-14 bg-[#800000] hover:bg-[#600000] text-white font-bold text-base shadow-[0_4px_16px_rgba(128,0,0,0.35)] rounded-lg tracking-wide active:scale-[0.98] transition-transform"
         >
-          {essayOnly ? '無料の個別面談を予約する' : '無料で「個別面談 ＆ お試し添削」を体験する'}
+          {noTrial ? '無料の個別面談を予約する' : '無料で「個別面談 ＆ お試し添削」を体験する'}
         </Button>
       </div>
 
@@ -101,7 +103,7 @@ export function FloatingCTA() {
             onClick={handleScrollToForm}
             className="w-full bg-[#800000] hover:bg-[#002147] text-white font-bold text-sm py-4 h-auto shadow-md transition-all duration-200 tracking-wider"
           >
-            {essayOnly ? '無料の個別面談を予約する' : '個別面談 ＆ お試し添削を予約する'}
+            {noTrial ? '無料の個別面談を予約する' : '個別面談 ＆ お試し添削を予約する'}
           </Button>
         </div>
       </div>

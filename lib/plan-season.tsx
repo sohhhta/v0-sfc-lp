@@ -17,7 +17,21 @@ export function useEssayOnlyPlan(): boolean {
   return essayOnly
 }
 
-/** 12月までは dec、1月以降（直前添削プラン）は jan を出す */
-export function ByPlan({ dec, jan }: { dec: ReactNode; jan: ReactNode }) {
-  return <>{phrase(useEssayOnlyPlan() ? jan : dec)}</>
+/**
+ * 2月（最後の仕上げプラン）だけ true。今年度向けの無料体験がない時期。
+ * 12/30 塾長の決定：1月の直前添削プランには3回の無料体験を設ける（12/25の「1月以降は無料添削なし」を変更）
+ */
+export function useNoTrialThisYear(): boolean {
+  const [v, setV] = useState(false)
+  useEffect(() => {
+    setV(!!getPack()?.tickets)
+  }, [])
+  return v
+}
+
+/** 12月までは dec、1月以降（直前添削プラン）は jan、2月（最後の仕上げプラン）は feb（省略時は jan）を出す */
+export function ByPlan({ dec, jan, feb }: { dec: ReactNode; jan: ReactNode; feb?: ReactNode }) {
+  const essayOnly = useEssayOnlyPlan()
+  const noTrial = useNoTrialThisYear()
+  return <>{phrase(noTrial && feb !== undefined ? feb : essayOnly ? jan : dec)}</>
 }
